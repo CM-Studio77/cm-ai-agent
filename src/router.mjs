@@ -201,6 +201,7 @@ export class ModelRouter {
           };
           if (key) headers.authorization = `Bearer ${key}`;
 
+          const isOpenAiAstra = provider.id === 'openai' && /^gpt-6\.3-astra/i.test(target.model);
           const payload = {
             ...body,
             model: target.model,
@@ -208,11 +209,20 @@ export class ModelRouter {
             top_p: body.top_p ?? alias?.topP ?? this.config.defaults.top_p,
             max_tokens: body.max_completion_tokens || body.max_tokens || alias?.maxOutputTokens || this.config.defaults.max_tokens,
           };
+          if (isOpenAiAstra) {
+            payload.max_completion_tokens = body.max_completion_tokens || body.max_tokens || alias?.maxOutputTokens || this.config.defaults.max_tokens;
+            delete payload.max_tokens;
+            delete payload.temperature;
+            delete payload.top_p;
+            delete payload.logprobs;
+            delete payload.top_logprobs;
+          } else if (payload.max_completion_tokens) {
+            // Avoid sending both max_tokens and max_completion_tokens to strict OpenAI-compat servers.
+            delete payload.max_tokens;
+          }
           if (body.stream && provider.supportsStreamUsage && !payload.stream_options) {
             payload.stream_options = { include_usage: true };
           }
-          // Avoid sending both max_tokens and max_completion_tokens to strict OpenAI-compat servers.
-          if (payload.max_completion_tokens) delete payload.max_tokens;
 
           let upstream = await this.#fetchWithTimeout(
             `${provider.baseUrl}/chat/completions`,

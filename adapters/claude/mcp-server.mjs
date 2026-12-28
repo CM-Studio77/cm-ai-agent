@@ -34,7 +34,7 @@ const TOOLS = [
   },
   {
     name: 'ask_model',
-    description: 'Send a prompt to a Universal AI Hub model alias (e.g., auto, gemini-fast, groq-fast, claude-smart, codex-code, ollama-local).',
+    description: 'Send a prompt to a Universal AI Hub model alias (e.g., auto, gemini-fast, groq-fast, claude-smart, gpt-6.3-astra, codex-code, ollama-local).',
     inputSchema: {
       type: 'object',
       properties: {

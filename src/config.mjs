@@ -47,7 +47,7 @@ export const PROVIDER_META = {
   openai: {
     tier: 'paid',
     signupUrl: 'https://platform.openai.com/api-keys',
-    notes: 'Official OpenAI API for GPT-4.1 / coding / reasoning models.',
+    notes: 'Official OpenAI API for GPT-6.3 Astra, GPT-4.1, coding, and reasoning models.',
     recommendedModel: 'gpt-4.1-mini',
   },
   codestral: {

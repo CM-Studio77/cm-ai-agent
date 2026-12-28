@@ -22,7 +22,7 @@ Open **BYOM Studio** sidecar (or `http://127.0.0.1:24180/studio`) → **Connect*
 - **Base URL:** `http://127.0.0.1:8000/v1`
 - **Auth Type:** `bearer`
 - **API Key:** value of `GATEWAY_API_KEY` from `.env` (copy with one click from `http://127.0.0.1:8000`)
-- **Recommended Model Aliases:** `auto`, `gemini-fast`, `gemini-pro`, `groq-fast`, `cerebras-fast`, `hf-free`, `claude-smart`, `codex-code`, `openrouter-free`, `ollama-local`, `lmstudio-local`, `custom-proxy`
+- **Recommended Model Aliases:** `auto`, `gemini-fast`, `gemini-pro`, `groq-fast`, `cerebras-fast`, `hf-free`, `claude-smart`, `gpt-6.3-astra`, `codex-code`, `openrouter-free`, `ollama-local`, `lmstudio-local`, `custom-proxy`
 - **Context Window:** `128000`
 - **Max Output Tokens:** `8192`
 

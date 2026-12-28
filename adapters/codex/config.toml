@@ -16,5 +16,7 @@ requires_openai_auth = false
 # - Streaming & tool calls work over /v1/responses (translated cleanly by the hub).
 # - For FIM / autocomplete requests, call POST http://127.0.0.1:8000/v1/completions
 #   with model "codex-fim" plus "prompt" and "suffix".
-# - Change `model` to "auto", "gemini-fast", "groq-fast", "claude-smart",
-#   "codex-code", "openrouter-free", or "ollama-local".
+# - Change `model` to "auto", "gpt-6.3-astra", "codex-code", "gemini-fast",
+#   "groq-fast", "claude-smart", "openrouter-free", or "ollama-local".
+# - Direct `gpt-6.3-astra` access depends on your OpenAI/Codex account tier;
+#   advanced persistent reasoning / native audio-video require OpenAI's native /v1/responses API.

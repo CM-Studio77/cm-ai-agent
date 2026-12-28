@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * CM AI Agent CLI — Keshav Raj · Creative Mind Studios
+ * CM AI Agent CLI — CM-Studio77 · Creative Mind Studios
  * Own local gateway controls with a narrow adapter to the official AGY-BYOM
  * executable for Antigravity settings sync, diagnostics, and safe restart.
  */
@@ -13,7 +13,7 @@ import { promisify } from 'node:util';
 import { ensureEnvFile, loadEnv, ROOT_DIR, SOURCE_DIR } from '../src/env.mjs';
 
 const execFileAsync = promisify(execFile);
-const CREDIT = 'Keshav Raj — Creative Mind Studios';
+const CREDIT = 'CM-Studio77 — Creative Mind Studios';
 const envState = loadEnv(ROOT_DIR);
 const env = envState.env;
 const packageInfo = JSON.parse(fs.readFileSync(path.join(SOURCE_DIR, 'package.json'), 'utf8'));
@@ -452,6 +452,8 @@ async function syncActiveModels(options = {}) {
   if (gatewayKey) {
     args.push('--auth', 'bearer', '--api-key-env', 'AI_HUB_GATEWAY_KEY');
     extraEnv.AI_HUB_GATEWAY_KEY = gatewayKey;
+  } else {
+    args.push('--auth', 'none');
   }
   args.push('--sync', '--json');
   const result = await runAgyByom(args, { extraEnv, timeoutMs: 45000 });

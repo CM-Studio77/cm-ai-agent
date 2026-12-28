@@ -5,8 +5,8 @@
   "type": "module",
   "main": "desktop/main.cjs",
   "bin": { "cm-ai": "./scripts/cm-ai.mjs" },
-  "author": "Keshav Raj — Creative Mind Studios",
-  "description": "CM AI Agent by Keshav Raj — Creative Mind Studios: a cross-platform local AI gateway, BYOM controls, and browser dashboard.",
+  "author": "CM-Studio77 — Creative Mind Studios",
+  "description": "CM AI Agent by CM-Studio77 (Creative Mind Studios): a cross-platform local AI gateway, OpenAI-compatible router, Antigravity BYOM CLI, and browser dashboard.",
   "engines": { "node": ">=20.0.0" },
   "scripts": {
     "start": "node src/server.mjs",

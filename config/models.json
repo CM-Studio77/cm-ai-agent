@@ -268,6 +268,21 @@
       ]
     },
     {
+      "id": "gpt-6.3-astra",
+      "description": "OpenAI GPT-6.3 Astra flagship coding, design, and reasoning model (OpenAI -> OpenRouter -> GPT-4.1 -> Gemini -> Groq fallback; requires eligible OpenAI/Codex access)",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "timeoutMs": 180000,
+      "capabilities": ["chat", "streaming", "tools", "reasoning", "code", "vision"],
+      "targets": [
+        { "provider": "openai", "model": "gpt-6.3-astra" },
+        { "provider": "openrouter", "model": "openai/gpt-6.3-astra" },
+        { "provider": "openai", "model": "gpt-4.1" },
+        { "provider": "gemini", "model": "gemini-2.5-pro" },
+        { "provider": "groq", "model": "llama-3.3-70b-versatile" }
+      ]
+    },
+    {
       "id": "codex-code",
       "description": "Coding model for Codex CLI / Chat / Agent edits (OpenAI -> OpenRouter -> Gemini -> Groq)",
       "contextWindow": 128000,

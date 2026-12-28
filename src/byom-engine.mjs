@@ -255,7 +255,7 @@ export async function syncHubToByom({ host = '127.0.0.1', port = 8000, gatewayAp
   const baseUrl = `http://${formattedHost}:${port}/v1`;
   const defaultModels = [
     'auto', 'gemini-fast', 'gemini-pro', 'groq-fast', 'cerebras-fast', 'hf-free',
-    'claude-smart', 'codex-code', 'openrouter-free', 'ollama-local', 'lmstudio-local', 'custom-proxy',
+    'claude-smart', 'gpt-6.3-astra', 'codex-code', 'openrouter-free', 'ollama-local', 'lmstudio-local', 'custom-proxy',
   ];
   const selectedModels = modelIds === null
     ? defaultModels

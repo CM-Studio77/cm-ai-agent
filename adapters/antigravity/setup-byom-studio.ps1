@@ -1,4 +1,4 @@
-﻿# CM AI Agent v4.0.0 — Keshav Raj — Creative Mind Studios
+﻿# CM AI Agent v4.0.0 — CM-Studio77 — Creative Mind Studios
 # Registers CM AI Agent (http://127.0.0.1:8000/v1) inside
 # agy-byom / BYOM Studio and syncs Antigravity.
 # Reads GATEWAY_API_KEY from .env without printing it.
@@ -29,7 +29,7 @@ foreach ($line in Get-Content -LiteralPath $envPath) {
 }
 
 $baseUrl = "http://${gwHost}:${gwPort}/v1"
-$models = 'auto,gemini-fast,gemini-pro,groq-fast,cerebras-fast,hf-free,claude-smart,codex-code,openrouter-free,ollama-local,lmstudio-local,custom-proxy'
+$models = 'auto,gemini-fast,gemini-pro,groq-fast,cerebras-fast,hf-free,claude-smart,gpt-6.3-astra,codex-code,openrouter-free,ollama-local,lmstudio-local,custom-proxy'
 
 try {
   $health = Invoke-RestMethod -Uri "http://${gwHost}:${gwPort}/health" -TimeoutSec 2

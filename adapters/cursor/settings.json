@@ -8,6 +8,7 @@
     "gemini-pro",
     "groq-fast",
     "claude-smart",
+    "gpt-6.3-astra",
     "codex-code",
     "openrouter-free",
     "ollama-local"

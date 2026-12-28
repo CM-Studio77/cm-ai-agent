@@ -1,7 +1,7 @@
 # CM AI Agent — Cross-Platform Setup & Troubleshooting
 
 **Version:** 4.0.0
-**Author / credit:** Keshav Raj — Creative Mind Studios
+**Author / credit:** CM-Studio77 — Creative Mind Studios
 **Repository:** [CM-Studio77/cm-ai-agent](https://github.com/CM-Studio77/cm-ai-agent)
 **Hindi guide:** [SETUP_GUIDE_HI.md](SETUP_GUIDE_HI.md) · **Video demo:** [VIDEO_DEMO_SCRIPT_HI.md](VIDEO_DEMO_SCRIPT_HI.md)
 
@@ -184,7 +184,7 @@ For local inference, start the runtime first, enable it in **Providers & Account
 ## 6. Connect Antigravity and coding tools
 
 - **Antigravity:** the first-party `cm-ai sync`, `cm-ai doctor`, `cm-ai verify`, and safe `cm-ai restart-antigravity` commands use the official AGY-BYOM executable. Install it without an automatic app restart via `npx.cmd -y agy-byom@latest install --no-restart` (Windows) or `npx -y agy-byom@latest install --no-restart` (macOS/Linux). Docker users run the CLI from the host. The Windows-only `adapters/antigravity/setup-byom-studio.ps1` remains an alternative setup helper.
-- **Codex CLI:** use `adapters/codex/config.toml` and set its environment key to the local gateway key.
+- **Codex CLI:** use `adapters/codex/config.toml` and set `AI_HUB_API_KEY` to match the local `GATEWAY_API_KEY`. Default model is `codex-code` (`gpt-4.1`); switch to `gpt-6.3-astra` if your OpenAI/Codex key or OpenRouter account has access. Direct OpenAI `gpt-6.3-astra` calls map to `max_completion_tokens` and omit default `temperature`/`top_p`; native audio/video and persistent reasoning require OpenAI's `/v1/responses` API directly.
 - **Claude Code / Claude Desktop:** use the configs in `adapters/claude/`; the local MCP server is `adapters/claude/mcp-server.mjs`.
 - **Cursor / Cline / Continue:** set the OpenAI-compatible base URL to `http://127.0.0.1:8000/v1`.
 
@@ -223,4 +223,4 @@ The source default binds to loopback. Docker publishes only to host `127.0.0.1`;
 
 ## Credits
 
-**CM AI Agent v4.0.0** · **Keshav Raj — Creative Mind Studios**.
+**CM AI Agent v4.0.0** · **CM-Studio77 — Creative Mind Studios**.

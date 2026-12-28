@@ -1,7 +1,34 @@
-# CM AI Agent
+<p align="center">
+  <img src="public/favicon.svg" alt="CM AI Agent logo" width="112" height="112" />
+</p>
+
+<h1 align="center">CM AI Agent</h1>
+
+<p align="center">
+  <strong>Local-first OpenAI-compatible AI gateway, multi-provider fallback router, Antigravity BYOM CLI, and desktop workspace.</strong><br />
+  Connect OpenAI <code>gpt-6.3-astra</code>, <code>gpt-4.1</code>, Claude, Gemini, Groq, Cerebras, OpenRouter, Hugging Face, Codestral FIM, Ollama, LM Studio, and vLLM on Windows, macOS, Linux, WSL2, Termux, and Docker.
+</p>
+
+<p align="center">
+  <a href="https://github.com/CM-Studio77/cm-ai-agent/releases/latest"><img alt="Latest Release" src="https://img.shields.io/github/v/release/CM-Studio77/cm-ai-agent?style=flat-square&color=22d3ee" /></a>
+  <img alt="Node.js 20+" src="https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=node.js&logoColor=white" />
+  <img alt="Platforms" src="https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL2%20%7C%20Termux%20%7C%20Docker-6366f1?style=flat-square" />
+  <a href="https://cm-studio77.github.io/cm-ai-agent/"><img alt="Docs Website" src="https://img.shields.io/badge/Website-GitHub%20Pages-0891b2?style=flat-square&logo=githubpages&logoColor=white" /></a>
+</p>
+
+<p align="center">
+  <a href="https://cm-studio77.github.io/cm-ai-agent/"><strong>Website</strong></a> ·
+  <a href="https://github.com/CM-Studio77/cm-ai-agent/releases/latest"><strong>Download Windows App</strong></a> ·
+  <a href="SETUP_GUIDE.md"><strong>Setup Guide</strong></a> ·
+  <a href="SETUP_GUIDE_HI.md"><strong>हिन्दी गाइड</strong></a> ·
+  <a href="VIDEO_DEMO_SCRIPT_HI.md"><strong>Video Script</strong></a> ·
+  <a href="docs/REFERENCE_ANALYSIS.md"><strong>Architecture</strong></a>
+</p>
+
+---
 
 - **Version:** 4.0.0
-- **Author / credit:** Keshav Raj — Creative Mind Studios
+- **Author / credit:** CM-Studio77 — Creative Mind Studios
 - **GitHub repository:** [CM-Studio77/cm-ai-agent](https://github.com/CM-Studio77/cm-ai-agent)
 - **Website:** [CM AI Agent on GitHub Pages](https://cm-studio77.github.io/cm-ai-agent/)
 - **Latest Windows desktop installer:** [GitHub Releases](https://github.com/CM-Studio77/cm-ai-agent/releases/latest)
@@ -9,7 +36,7 @@
 - **वीडियो डेमो स्क्रिप्ट:** [VIDEO_DEMO_SCRIPT_HI.md](VIDEO_DEMO_SCRIPT_HI.md)
 - **Reference review:** [docs/REFERENCE_ANALYSIS.md](docs/REFERENCE_ANALYSIS.md)
 
-CM AI Agent is a local AI model hub with an OpenAI-compatible gateway, a browser dashboard, cloud-provider routing, local runtime support, usage insights, voice tools, and an integrated AGY-BYOM bridge. The gateway and browser dashboard run on Windows, macOS, Linux, WSL2, Termux, and Docker using Node.js 20+.
+CM AI Agent is a local AI model hub with an OpenAI-compatible gateway, a browser dashboard, cloud-provider routing, local runtime support, usage insights, voice tools, and an integrated AGY-BYOM bridge for Antigravity, Codex CLI, Claude Code (MCP), Cursor, Cline, and Continue. The gateway and browser dashboard run on Windows, macOS, Linux, WSL2, Android Termux, and Docker using Node.js 20+.
 
 > [!IMPORTANT]
 > The GitHub Pages website is static. It does not host the gateway, receive API keys, or provide remote chat. The gateway runs on the user's device or container. The currently published native desktop installer is Windows-only; macOS/Linux/WSL/Termux use the gateway and browser dashboard.
@@ -24,6 +51,22 @@ CM AI Agent is a local AI model hub with an OpenAI-compatible gateway, a browser
 - Browser microphone, speech recognition/synthesis, and optional Whisper/TTS endpoints.
 - Integrated AGY-BYOM support. The first-party `cm-ai` CLI provides `init`, `start`, `stop`, `status`, `list`, `health`, `add-model`, `remove-model`, `sync`, `doctor`, `fix`, `verify`, and `restart-antigravity`. Real Antigravity settings sync and process-aware restart use the official `agy-byom` executable; the gateway/dashboard still work without that optional adapter.
 - Windows Electron shell and NSIS installer; all other platforms can use the browser dashboard.
+
+## Supported models and aliases
+
+| Alias | Routing / fallback chain | Configured context | Max output | Notes |
+| --- | --- | --- | --- | --- |
+| `auto` | Gemini 2.5 Flash → Groq → OpenRouter → Claude → OpenAI → Ollama | 128K | 8K | Recommended default |
+| `gpt-6.3-astra` | OpenAI `gpt-6.3-astra` → OpenRouter → OpenAI `gpt-4.1` → Gemini 2.5 Pro → Groq | 1.05M | 128K | Uses `max_completion_tokens` and omits default `temperature`/`top_p` on direct OpenAI calls; access requires an eligible OpenAI/Codex key. Native audio/video & persistent reasoning require OpenAI's `/v1/responses` API directly. |
+| `codex-code` | OpenAI `gpt-4.1` → OpenRouter → Gemini 2.5 Pro → Groq | 128K | 16K | Stable Codex CLI coding default |
+| `codex-fim` | Codestral → Ollama → Groq → Gemini | 32K | 512 | Fill-in-the-Middle autocomplete |
+| `gemini-fast` / `gemini-pro` | Google Gemini 2.5 Flash / Pro → OpenRouter | 1M | 8K | Vision & reasoning support |
+| `claude-smart` / `claude-opus` / `claude-haiku` | Anthropic Claude → OpenRouter / fallback | 200K | 4K–8K | Native `/v1/messages` + OpenAI translation |
+| `groq-fast` / `cerebras-fast` | Groq / Cerebras inference | 128K–131K | 8K | Low-latency free-tier friendly |
+| `openrouter-free` / `hf-free` | OpenRouter `:free` / Hugging Face router | 128K | 4K | Multi-model open routers |
+| `ollama-local` / `lmstudio-local` / `vllm-local` | Local offline runtimes (`11434`, `1234`, `8001`) | 32K | 4K | No API key required |
+
+> Context-window and maximum-output figures above are catalog metadata configured in `config/models.json`; actual upstream limits and model access depend on your provider account and tier.
 
 ## First-party `cm-ai` CLI
 
@@ -219,4 +262,4 @@ The source gateway defaults to `127.0.0.1`, keeps provider keys in a local `.env
 
 ## Credits
 
-**CM AI Agent v4.0.0** · **Keshav Raj — Creative Mind Studios**.
+**CM AI Agent v4.0.0** · **CM-Studio77 — Creative Mind Studios**.

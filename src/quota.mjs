@@ -1,5 +1,5 @@
 /**
- * CM AI Agent v4.0.0 — CM Studio · CM-Studio77
+ * CM AI Agent v4.0.0 — Keshav Raj — Creative Mind Studios
  *
  * Local token usage tracker, per-key cooldowns, recent request metadata ring
  * buffer (never logs prompts or API keys), and 60-minute automatic reset timer.

@@ -1,4 +1,4 @@
-// CM AI Agent v4.0.0 — CM Studio · CM-Studio77
+// CM AI Agent v4.0.0 — Keshav Raj — Creative Mind Studios
 // Desktop shell: local-only gateway plus a hardened Chromium window.
 const { app, BrowserWindow, dialog, shell, session } = require('electron');
 const { fork } = require('node:child_process');

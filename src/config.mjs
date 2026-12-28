@@ -1,5 +1,5 @@
 /**
- * CM AI Agent v4.0.0 — CM Studio · CM-Studio77
+ * CM AI Agent v4.0.0 — Keshav Raj — Creative Mind Studios
  *
  * Config loader, custom provider registry, and model fallback resolver.
  */

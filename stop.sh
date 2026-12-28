@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CM AI Agent v4.0.0 — CM Studio · CM-Studio77
+# Author/Credit: Keshav Raj — Creative Mind Studios
 set -euo pipefail
 cd "$(dirname "$0")"
 

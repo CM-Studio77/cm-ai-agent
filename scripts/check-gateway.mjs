@@ -1,5 +1,5 @@
 /**
- * CM AI Agent v4.0.0 — CM Studio · CM-Studio77
+ * CM AI Agent v4.0.0 — Keshav Raj — Creative Mind Studios
  *
  * Clean health, model-status, usage, SSE/chat smoke-test, and AGY-BYOM checker
  * invoked by `test_gateway.bat` and `npm run test-gateway`.
@@ -26,7 +26,7 @@ function line(ch = '-', len = 68) {
 async function run() {
   console.log(line('='));
   console.log(' CM AI Agent v4.0.0 — Health & Model Audit');
-  console.log(' Built by CM Studio · CM-Studio77');
+  console.log(' Built by Keshav Raj — Creative Mind Studios');
   console.log(` Target: ${base} (.env ${envFileExists ? 'found' : 'MISSING - copy .env.example to .env'})`);
   console.log(line('='));
 

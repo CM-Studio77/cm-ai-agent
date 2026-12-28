@@ -1,0 +1,32 @@
+# Author/Credit: Keshav Raj — Creative Mind Studios
+services:
+  cm-ai-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cm-ai-agent:local
+    init: true
+    restart: unless-stopped
+    environment:
+      CM_AI_HOME: /state
+      GATEWAY_HOST: 0.0.0.0
+      GATEWAY_PUBLIC_HOST: 127.0.0.1
+      GATEWAY_PORT: ${GATEWAY_PORT:-8000}
+      CM_AI_DOCKER_LOCAL_UI: "true"
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8000}:${GATEWAY_PORT:-8000}"
+    volumes:
+      - cm-ai-agent-state:/state
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          node -e "fetch('http://127.0.0.1:' + (process.env.GATEWAY_PORT || 8000) + '/health')
+          .then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  cm-ai-agent-state:

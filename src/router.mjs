@@ -1,5 +1,5 @@
 /**
- * CM AI Agent v4.0.0 — CM Studio · CM-Studio77
+ * CM AI Agent v4.0.0 — Keshav Raj — Creative Mind Studios
  *
  * Multi-provider model router with round-robin API key rotation, automatic
  * fallback routing, cooldown recovery, and SSE streaming safety guards.

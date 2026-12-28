@@ -1,5 +1,5 @@
 /**
- * CM AI Agent v4.0.0 — CM Studio · CM-Studio77
+ * CM AI Agent v4.0.0 — Keshav Raj · Creative Mind Studios
  * Collision-safe `.env` loader, validator, masker, and local updater.
  */
 import fs from 'node:fs';
@@ -17,9 +17,9 @@ export const APP_META = {
   edition: 'Desktop AI Workspace',
   fullTitle: 'CM AI Agent',
   version: '4.0.0',
-  author: 'CM Studio',
-  studio: 'CM Studio',
-  creditLine: 'CM Studio · CM-Studio77',
+  author: 'Keshav Raj',
+  studio: 'Creative Mind Studios',
+  creditLine: 'Keshav Raj — Creative Mind Studios',
   licenseNote: 'Privacy-first loopback workspace for multi-provider routing, local runtimes, usage insights, and voice tools. Keys stay strictly local in .env.',
 };
 

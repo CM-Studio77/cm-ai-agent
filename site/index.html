@@ -3,34 +3,208 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#07111e" />
-  <meta name="description" content="CM AI Agent is a private, local AI workspace for desktop model routing, usage insights, voice tools, and provider connections." />
-  <title>CM AI Agent — Local AI workspace</title>
+  <meta name="description" content="CM AI Agent: a local-first, cross-platform AI gateway and Antigravity BYOM control workspace." />
+  <meta name="theme-color" content="#08111e" />
+  <title>CM AI Agent — Keshav Raj | Creative Mind Studios</title>
   <style>
-    :root{color-scheme:dark;--bg:#07111e;--panel:#0d1b2a;--line:#20354a;--text:#eef5ff;--muted:#a2b5c8;--cyan:#67e8f9;--violet:#a5b4fc;--green:#6ee7b7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0,#153951 0,transparent 42%),radial-gradient(ellipse at 90% 15%,#29214d 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",Inter,system-ui,sans-serif}a{color:inherit} .wrap{width:min(1160px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff13}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.03em}.mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#0ea5b8,#5548c8);box-shadow:0 8px 26px #22d3ee38;font-size:14px}.nav-links{display:flex;gap:20px;align-items:center;color:var(--muted);font-size:14px}.nav-links a{text-decoration:none}.nav-links .cta{color:#08131e;background:var(--cyan);padding:9px 14px;border-radius:10px;font-weight:700}.hero{padding:82px 0 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(42px,6.4vw,72px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}.hero h1 span{color:var(--cyan)}.hero p{max-width:620px;color:var(--muted);font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.button{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:11px;background:linear-gradient(135deg,#22d3ee,#818cf8);color:#06111d;font-weight:800}.button.secondary{color:var(--text);background:#ffffff0b;border:1px solid var(--line)}.note{color:#8095aa;font-size:13px;margin-top:14px}.preview{border:1px solid #ffffff1d;border-radius:22px;padding:18px;background:linear-gradient(145deg,#112438ed,#0b1726ee);box-shadow:0 28px 80px #0008;transform:perspective(1000px) rotateY(-4deg)}.preview-top{display:flex;align-items:center;justify-content:space-between;color:#c6d7e7;font-size:13px;padding:4px 4px 15px}.live{color:var(--green)}.preview-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi,.row{padding:14px;border-radius:12px;background:#081421;border:1px solid #ffffff0e}.kpi small{display:block;color:#8ca2b8;font-size:11px}.kpi strong{font-size:22px}.line{margin:10px 0;height:1px;background:#ffffff10}.row{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px}.pill{padding:2px 9px;border-radius:99px;color:var(--green);background:#10b98120;border:1px solid #10b9814a;font-size:11px}.section{padding:55px 0}.section h2{font-size:34px;letter-spacing:-.04em;margin:0 0 10px}.lead{color:var(--muted);max-width:720px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.feature{border:1px solid var(--line);border-radius:16px;padding:22px;background:linear-gradient(145deg,#0d1b2ade,#0b1521c9)}.feature .icon{font-size:23px}.feature h3{margin:10px 0 6px}.feature p{margin:0;color:var(--muted);font-size:14px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.step{padding:18px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff12}.step b{color:var(--cyan)}.code{font-family:Consolas,ui-monospace,monospace;background:#040a11;border:1px solid #ffffff16;border-radius:7px;padding:2px 7px;color:#bae6fd}.credits{padding:28px;border:1px solid #ffffff19;border-radius:16px;background:#0a1725;display:flex;justify-content:space-between;gap:18px;align-items:center}.credits strong{color:var(--cyan)}footer{padding:24px 0 34px;border-top:1px solid #ffffff14;color:#8ca2b8;font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer a{color:#c6d7e7}@media(max-width:840px){.hero{grid-template-columns:1fr;padding-top:54px}.preview{transform:none}.feature-grid,.steps{grid-template-columns:1fr 1fr}.nav-links a:not(.cta){display:none}}@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.hero h1{font-size:44px}.feature-grid,.steps{grid-template-columns:1fr}.preview-kpis{grid-template-columns:1fr}.credits{align-items:flex-start;flex-direction:column}.nav-links .cta{padding:8px 10px;font-size:12px}}
+    :root{color-scheme:dark;--bg:#08111e;--panel:#101c2b;--panel2:#142438;--line:#263a50;--text:#edf4ff;--muted:#a5b7ca;--cyan:#65e6ef;--blue:#78a8ff;--green:#76e3ae;--amber:#ffd17c;--red:#ff8b9b;--radius:18px;--shadow:0 22px 65px #0005}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0,#123750 0,transparent 39%),radial-gradient(ellipse at 88% 10%,#29214a 0,transparent 37%),var(--bg);color:var(--text);font:16px/1.65 Inter,"Segoe UI",system-ui,sans-serif}a{color:var(--cyan)}button,input,select{font:inherit}button,a{touch-action:manipulation}.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}header{position:sticky;top:0;z-index:10;background:#08111ee8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em;color:var(--text);text-decoration:none}.logo{height:38px;width:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(140deg,#0ea5b8,#5749d5);box-shadow:0 8px 28px #32d4e542;font-size:13px}.navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.navlinks a{text-decoration:none;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--cyan)}.button{border:1px solid #ffffff22;border-radius:11px;padding:10px 15px;background:linear-gradient(135deg,#67e8f9,#a7f3d0);color:#06131f;font-weight:800;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;cursor:pointer}.button.secondary{background:#13253a;color:var(--text);border-color:#ffffff24}.button.small{padding:7px 11px;font-size:13px}.hero{padding:78px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.055em;margin:16px 0}.hero h1 span{color:var(--cyan)}.lead{color:var(--muted);font-size:18px;max-width:660px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.badges{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.badge{padding:5px 10px;border-radius:999px;border:1px solid #ffffff1c;background:#ffffff08;color:#d8e5f3;font-size:12px}.hero-card,.card{background:linear-gradient(145deg,#142438ed,#0f1a29ed);border:1px solid #ffffff14;border-radius:var(--radius);box-shadow:var(--shadow)}.hero-card{padding:20px;transform:rotate(1deg)}.terminal{border-radius:13px;background:#070d15;border:1px solid #ffffff16;overflow:hidden}.terminal-head{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid #ffffff12;color:#9cb0c6;font-size:12px}.dot{height:8px;width:8px;border-radius:50%;background:#ff6b73}.dot:nth-child(2){background:#ffcc70}.dot:nth-child(3){background:#6ce4a5}.terminal pre{margin:0;padding:18px;white-space:pre-wrap;color:#a7f3d0;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.section{padding:42px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section h2{font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;margin:6px 0 8px}.section-head p,.muted{color:var(--muted)}.grid{display:grid;gap:16px}.grid.features{grid-template-columns:repeat(3,1fr)}.card{padding:20px}.card h3{margin:2px 0 7px}.card p{margin:0;color:var(--muted)}.icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#45d7e51b;color:var(--cyan);font-weight:900;margin-bottom:14px}.compare{width:100%;border-collapse:collapse;overflow:hidden;border-radius:14px;background:#101c2b;border:1px solid #ffffff14}.compare th,.compare td{text-align:left;padding:14px 16px;border-bottom:1px solid #ffffff12;vertical-align:top}.compare th{color:var(--cyan);font-size:13px}.compare td{color:#c9d7e7}.compare tr:last-child td{border-bottom:0}.install-grid{grid-template-columns:repeat(2,1fr)}.codebox{position:relative;margin-top:12px;background:#070d15;border:1px solid #ffffff18;border-radius:13px;padding:16px;overflow:auto}.codebox pre{margin:0;white-space:pre-wrap;word-break:break-word;color:#b8f3d4;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.codebox .copy{position:absolute;right:9px;top:9px}.smallnote{font-size:13px;color:var(--muted)}.builder{display:grid;grid-template-columns:1fr 1fr;gap:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#c8d8e9;font-weight:700}.field input,.field select{width:100%;border-radius:10px;border:1px solid #ffffff24;background:#091523;color:var(--text);padding:11px 12px}.field input:focus,.field select:focus,button:focus-visible,a:focus-visible{outline:3px solid #65e6ef;outline-offset:2px}.checkline{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.output{min-height:210px;max-height:430px;overflow:auto}.output pre{font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-word}.notice{border-left:3px solid var(--amber);padding:10px 13px;background:#ffcc7010;color:#d4ddec;border-radius:0 10px 10px 0;font-size:13px}.demo-window{min-height:240px;display:grid;grid-template-columns:170px 1fr;overflow:hidden;border-radius:16px;border:1px solid #ffffff1c;background:#0b1420}.demo-side{padding:15px 10px;background:#101d2d;border-right:1px solid #ffffff12}.demo-brand{font-weight:800;margin:0 8px 14px}.demo-nav{padding:8px 10px;border-radius:8px;color:#9fb1c6;font-size:12px;margin:3px 0}.demo-nav.active{color:#effaff;background:#20c7d51a}.demo-main{padding:19px}.demo-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.demo-top strong{font-size:14px}.pill{font-size:11px;padding:4px 8px;border-radius:99px;background:#153e36;color:var(--green)}.demo-status{margin:20px 0;padding:14px;border-radius:12px;background:#10253a;border:1px solid #ffffff12}.demo-status span{display:block;color:var(--muted);font-size:12px}.demo-status b{color:var(--green)}.demo-models{display:grid;grid-template-columns:1fr 1fr;gap:9px}.demo-model{padding:10px;border-radius:10px;background:#0d1825;border:1px solid #ffffff12;font-size:12px}.demo-model b{display:block}.demo-model i{font-style:normal;color:var(--green);font-size:11px}.demo-progress{height:4px;border-radius:5px;background:#1b2d40;margin-top:16px;overflow:hidden}.demo-progress:after{content:"";display:block;height:100%;width:35%;background:linear-gradient(90deg,var(--cyan),var(--green));animation:progress 5s ease-in-out infinite alternate}.demo-window[data-paused="true"] *{animation-play-state:paused!important}@keyframes progress{to{width:96%}}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.step{padding:12px;border-radius:11px;background:#ffffff08;color:var(--muted);font-size:12px}.step.active{color:var(--text);border:1px solid #65e6ef55;background:#65e6ef12}.step strong{display:block;color:var(--cyan)}.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}.faq details{padding:16px 18px;background:#101c2b;border:1px solid #ffffff14;border-radius:13px}.faq summary{cursor:pointer;font-weight:750}.faq p{color:var(--muted);margin-bottom:0}.footer{border-top:1px solid #ffffff12;padding:28px 0 42px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.status-message{min-height:20px;color:var(--amber);font-size:13px;margin-top:8px}@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:52px}.grid.features{grid-template-columns:1fr 1fr}.builder{grid-template-columns:1fr}.install-grid{grid-template-columns:1fr}.navlinks{gap:10px}.navlinks a:not(.button){display:none}}@media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.grid.features{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.demo-window{grid-template-columns:120px 1fr}.demo-side{padding-inline:6px}.demo-main{padding:12px}.demo-models{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.compare th,.compare td{padding:10px 9px;font-size:12px}.section-head{display:block}.brand span{font-size:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  /* Browser-review fixes: keep the mobile nav discoverable and code controls clear. */
+    .navlinks a.button,.navlinks a.button:hover{color:#06131f}
+    .codebox{padding:48px 16px 16px}
+    .field input[type="checkbox"]{width:auto;padding:0;border:0;background:transparent;accent-color:var(--cyan);margin:0;flex:0 0 auto}
+    .checkline{width:100%;justify-content:flex-start}
+    .faq{align-items:start;grid-auto-rows:min-content}
+    @media(max-width:800px){.nav{flex-wrap:wrap;padding:8px 0}.navlinks{width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}.navlinks a:not(.button){display:inline-flex;white-space:nowrap}.navlinks a.button{flex:0 0 auto}}
+    @media(max-width:700px){.faq{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <header class="wrap nav">
-    <a class="brand" href="#top" aria-label="CM AI Agent home"><span class="mark">CM</span><span>CM AI Agent</span></a>
-    <nav class="nav-links" aria-label="Main navigation"><a href="#features">Features</a><a href="#setup">Setup</a><a href="https://github.com/CM-Studio77/cm-ai-agent">Source</a><a class="cta" href="https://github.com/CM-Studio77/cm-ai-agent/releases/latest">Download for Windows</a></nav>
-  </header>
-  <main id="top">
-    <section class="wrap hero">
-      <div><div class="eyebrow">A private desktop AI workspace</div><h1>One place for <span>every model.</span></h1><p>Connect cloud providers and local runtimes through one loopback gateway. Explore usage and model limits, test chat, and use voice tools from a desktop-first console.</p><div class="actions"><a class="button" href="https://github.com/CM-Studio77/cm-ai-agent/releases/latest">Get the Windows app ↗</a><a class="button secondary" href="https://github.com/CM-Studio77/cm-ai-agent">Explore source</a></div><div class="note">Provider API keys remain on your device. This public page is a static project site; the dashboard and gateway run locally.</div></div>
-      <div class="preview" aria-label="Illustration of the dashboard"><div class="preview-top"><strong>CM AI Agent · Command Center</strong><span class="live">● Local</span></div><div class="note" style="margin:0 4px 10px">Illustrative preview · sample metrics</div><div class="preview-kpis"><div class="kpi"><small>READY MODELS</small><strong>08</strong></div><div class="kpi"><small>TOKENS THIS HOUR</small><strong>12.4k</strong></div><div class="kpi"><small>RESET IN</small><strong>42m</strong></div></div><div class="line"></div><div class="row"><span>Gemini Flash · 1M context</span><span class="pill">READY</span></div><div class="row"><span>Local runtime · Ollama</span><span class="pill">READY</span></div><div class="row"><span>Voice studio · Browser tools</span><span class="pill">READY</span></div></div>
-    </section>
-    <section class="wrap section" id="features"><div class="eyebrow">Made to work together</div><h2>More signal, less tool switching.</h2><p class="lead">A unified local interface for routing, setup, and inspection—without exposing your local configuration to a hosted dashboard.</p><div class="feature-grid">
-      <article class="feature"><div class="icon">⌘</div><h3>One local gateway</h3><p>Use an OpenAI-compatible endpoint with multi-provider routing and fallback across configured cloud and local services.</p></article>
-      <article class="feature"><div class="icon">◫</div><h3>Token & context explorer</h3><p>See prompt/completion usage by model and provider beside configured context and output limits.</p></article>
-      <article class="feature"><div class="icon">◉</div><h3>Voice workspace</h3><p>Test microphone input, browser speech recognition and speech synthesis, with optional cloud transcription.</p></article>
-      <article class="feature"><div class="icon">⌁</div><h3>Provider controls</h3><p>Add endpoint credentials locally, inspect readiness, and manage supported local runtimes.</p></article>
-      <article class="feature"><div class="icon">↗</div><h3>Tool integrations</h3><p>Connect compatible coding tools and Antigravity using the project’s retained integration layer.</p></article>
-      <article class="feature"><div class="icon">◌</div><h3>Local usage window</h3><p>Track request counts and token totals with a configurable 60-minute reset window. Upstream quotas remain separate.</p></article>
-    </div></section>
-    <section class="wrap section" id="setup"><div class="eyebrow">Quick start</div><h2>Up and running in minutes.</h2><p class="lead">Install the Windows desktop build, add a provider key or start a local model runtime, then open the dashboard.</p><div class="steps"><div class="step"><b>01 · Install</b><p>Download the latest Windows installer from GitHub Releases and launch CM AI Agent.</p></div><div class="step"><b>02 · Connect</b><p>Open Providers & Accounts and save a key locally, or enable an available local runtime.</p></div><div class="step"><b>03 · Explore</b><p>Use the model picker, token/context explorer, quick chat, and voice tools.</p></div></div><div class="actions"><a class="button secondary" href="https://github.com/CM-Studio77/cm-ai-agent/blob/main/SETUP_GUIDE.md">Read the setup guide</a><a class="button secondary" href="https://github.com/CM-Studio77/cm-ai-agent/blob/main/README.md">Read the README</a></div></section>
-    <section class="wrap section"><div class="credits"><div><div class="eyebrow">About & credits</div><h2 style="margin:4px 0">CM AI Agent</h2><div>Built by <strong>CM Studio · CM-Studio77</strong></div></div><div class="note">Version 4.0.0 · Open source project<br/>Desktop-first, privacy-minded, locally operated.</div></div></section>
-  </main>
-  <footer class="wrap"><span>© CM Studio · CM-Studio77</span><span><a href="https://github.com/CM-Studio77/cm-ai-agent">GitHub</a> · Local gateway only; this page does not receive API keys.</span></footer>
+<header><div class="wrap nav">
+  <a class="brand" href="#top" aria-label="CM AI Agent home"><span class="logo" aria-hidden="true">CM</span><span>CM AI Agent</span></a>
+  <nav class="navlinks" aria-label="Main navigation"><a href="#features">Features</a><a href="#install">Install</a><a href="#builder">Config builder</a><a href="#troubleshoot">Troubleshoot</a><a class="button small" href="https://github.com/CM-Studio77/cm-ai-agent">GitHub</a></nav>
+</div></header>
+<main id="top">
+  <section class="wrap hero">
+    <div><div class="eyebrow">Local-first · Cross-platform · BYOM</div><h1>One local hub.<br><span>Your models, your way.</span></h1><p class="lead">A browser dashboard and OpenAI-compatible gateway with integrated AGY-BYOM controls, safer diagnostics, and simple setup for Windows, macOS, Linux, WSL2, Termux, and Docker.</p><div class="actions"><a class="button" href="#install">Get started</a><a class="button secondary" href="https://github.com/CM-Studio77/cm-ai-agent/blob/main/README.md">Read the README</a></div><div class="badges"><span class="badge">No Python environment</span><span class="badge">Node.js 20+</span><span class="badge">No remote key submission</span><span class="badge">Windows desktop shell</span></div></div>
+    <div class="hero-card"><div class="terminal"><div class="terminal-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:7px">cm-ai · local status</span></div><pre>$ ./cm-ai health
+Gateway health: OK — 127.0.0.1:8000
+Providers configured: 3 / 13
+Models routable: 6 / 18
+AGY-BYOM: online
+$ ./cm-ai sync
+Synced active models to Antigravity
+</pre></div><p class="smallnote" style="margin:12px 3px 0">The gateway stays on your device. This website is static documentation, not a hosted inference service.</p></div>
+  </section>
+
+  <section class="wrap section" id="features"><div class="section-head"><div><div class="eyebrow">Why this build</div><h2>Controls that show their work.</h2></div><p>Built around the reference’s real integration flow, with a first-party cross-platform control layer.</p></div>
+    <div class="grid features">
+      <article class="card"><div class="icon">✓</div><h3>Health before chat</h3><p>Check gateway, configured providers, model routes, local runtimes, and the optional BYOM bridge without sending a paid inference request.</p></article>
+      <article class="card"><div class="icon">↻</div><h3>Sync active models</h3><p>The CLI sync builds its model list from currently active gateway routes instead of pushing a fixed list that may be unavailable.</p></article>
+      <article class="card"><div class="icon">⤴</div><h3>Safe restart flow</h3><p>Antigravity restart delegates to the guarded upstream process-aware flow; if unavailable, it gives a manual close/reopen fallback instead of force-killing.</p></article>
+      <article class="card"><div class="icon">⌘</div><h3>One CLI, all platforms</h3><p>Use the same <code>cm-ai</code> commands on Windows, macOS, Linux, WSL2, and Termux. Docker Compose keeps state in a named volume.</p></article>
+      <article class="card"><div class="icon">🔒</div><h3>Local-only secrets</h3><p>Keys are read from a local environment variable or dashboard form; diagnostics mask known values and `.env` is excluded from Git and Docker context.</p></article>
+      <article class="card"><div class="icon">↗</div><h3>Built-in fallbacks</h3><p>Provider fallbacks and router status are visible in the dashboard and CLI, with actionable hints for endpoint, key, and runtime issues.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap section"><div class="section-head"><div><div class="eyebrow">Comparison</div><h2>What the upgraded layer adds</h2></div></div>
+    <div style="overflow-x:auto"><table class="compare"><thead><tr><th>Area</th><th>Reference AGY-BYOM</th><th>CM AI Agent</th></tr></thead><tbody>
+      <tr><td>Antigravity sync/restart</td><td>Deep platform-aware integration and diagnostics</td><td>Uses the official executable for real settings ownership and safe restart; adds a first-party `cm-ai` entrypoint</td></tr>
+      <tr><td>Gateway + dashboard</td><td>Local gateway with BYOM Studio controls</td><td>Integrated multi-provider gateway, model explorer, token/context view, and browser dashboard</td></tr>
+      <tr><td>Model discovery</td><td>`doctor`/`verify` inspect the picker chain</td><td>`cm-ai list`/`health` show current routability before sync; `health --deep` is opt-in</td></tr>
+      <tr><td>Setup</td><td>OS-specific verified binary/source installers</td><td>Windows PowerShell, POSIX shell, Termux, and Docker Compose setup paths</td></tr>
+    </tbody></table></div>
+    <p class="smallnote">This is a workflow comparison, not a benchmark claim. Antigravity-specific behavior remains dependent on the official AGY-BYOM bridge and the installed Antigravity version.</p>
+  </section>
+
+  <section class="wrap section" id="install"><div class="section-head"><div><div class="eyebrow">Quick start</div><h2>Install, run, verify.</h2></div><p>Node.js 20+ and Git are required for source installs.</p></div>
+    <div class="grid install-grid">
+      <article class="card"><h3>Windows PowerShell</h3><div class="codebox"><button class="button secondary small copy" data-copy="win-install">Copy</button><pre id="win-install">git clone https://github.com/CM-Studio77/cm-ai-agent.git
+cd cm-ai-agent
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+.\cm-ai.bat init
+.\cm-ai.bat start</pre></div><p class="smallnote">Use a second PowerShell window for <code>.\cm-ai.bat health</code> and <code>.\cm-ai.bat sync</code>. Start sync only after installing the verified AGY-BYOM CLI.</p></article>
+      <article class="card"><h3>macOS / Linux / WSL2</h3><div class="codebox"><button class="button secondary small copy" data-copy="unix-install">Copy</button><pre id="unix-install">git clone https://github.com/CM-Studio77/cm-ai-agent.git
+cd cm-ai-agent
+bash install.sh
+./cm-ai init
+./cm-ai start</pre></div><p class="smallnote">In a second terminal: <code>./cm-ai health</code>, then <code>./cm-ai sync</code>. WSL2 users should install Node inside the distro.</p></article>
+      <article class="card"><h3>Android Termux</h3><div class="codebox"><button class="button secondary small copy" data-copy="termux-install">Copy</button><pre id="termux-install">pkg update -y
+pkg install -y git
+git clone https://github.com/CM-Studio77/cm-ai-agent.git
+cd cm-ai-agent
+bash install_termux.sh
+./cm-ai start</pre></div><p class="smallnote">Termux runs the gateway/dashboard; Electron desktop is not supported on Android.</p></article>
+      <article class="card"><h3>Docker</h3><div class="codebox"><button class="button secondary small copy" data-copy="docker-install">Copy</button><pre id="docker-install">git clone https://github.com/CM-Studio77/cm-ai-agent.git
+cd cm-ai-agent
+docker compose up --build -d
+docker compose exec cm-ai-agent node scripts/check-gateway.mjs</pre></div><p class="smallnote">Open <code>http://127.0.0.1:8000</code>. `docker compose down` preserves state; `down -v` deletes the named volume.</p></article>
+    </div>
+    <p class="smallnote" style="margin-top:14px">To sync the actual Antigravity picker, install the official adapter without an automatic restart: Windows <code>npx.cmd -y agy-byom@latest install --no-restart</code>; macOS/Linux <code>npx -y agy-byom@latest install --no-restart</code>. Then run <code>cm-ai sync</code> from a host terminal.</p>
+  </section>
+
+  <section class="wrap section" id="builder"><div class="section-head"><div><div class="eyebrow">Client-only utility</div><h2>Custom model config builder</h2></div><p>Generated commands are never sent to this website.</p></div>
+    <div class="builder">
+      <form class="card" id="config-form">
+        <div class="form-grid">
+          <div class="field"><label for="provider-id">Provider ID</label><input id="provider-id" name="providerId" value="my-provider" pattern="[A-Za-z0-9_\-]{1,32}" required /></div>
+          <div class="field"><label for="provider-name">Display name</label><input id="provider-name" name="providerName" value="My Provider" required /></div>
+          <div class="field full"><label for="base-url">Base URL</label><input id="base-url" name="baseUrl" type="url" value="http://127.0.0.1:11434/v1" required /></div>
+          <div class="field"><label for="model-id">Model ID</label><input id="model-id" name="modelId" value="qwen2.5-coder:7b" required /></div>
+          <div class="field"><label for="dialect">API dialect</label><select id="dialect" name="dialect"><option value="openai-compatible">OpenAI-compatible</option><option value="anthropic-messages">Anthropic Messages</option></select></div>
+          <div class="field full"><label for="api-key">API key (not stored by this page)</label><input id="api-key" name="apiKey" type="password" autocomplete="off" placeholder="Required for most cloud endpoints" /></div>
+          <div class="field full"><label class="checkline"><input id="no-key" type="checkbox" /> This local endpoint requires no API key (for example, Ollama)</label></div>
+          <div class="field full"><div class="actions" style="margin:0"><button class="button" type="submit">Generate local commands</button><button class="button secondary" type="button" id="clear-key">Clear key</button></div><div class="status-message" id="builder-status" aria-live="polite"></div></div>
+        </div>
+      </form>
+      <div class="card"><h3>Ready-to-run config</h3><p class="smallnote">Copy the command for your shell and run it from the repository root. The key is put into a temporary environment variable, not a command argument.</p><div class="codebox output"><button class="button secondary small copy" data-copy="builder-output">Copy</button><pre id="builder-output">Fill the fields and choose “Generate local commands”.</pre></div><p class="notice" style="margin-top:14px">This static page has no analytics or API endpoint. If you typed a real key, treat the generated block as sensitive and click “Clear key” after copying.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="demo"><div class="section-head"><div><div class="eyebrow">Animated HTML walkthrough</div><h2>See the control flow</h2></div><button class="button secondary small" id="pause-demo" type="button" aria-pressed="false">Pause demo</button></div>
+    <div class="demo-window" id="demo-window" data-paused="false" aria-label="Animated mock dashboard preview">
+      <aside class="demo-side"><div class="demo-brand">CM AI Agent</div><div class="demo-nav active">Command Center</div><div class="demo-nav">Models &amp; Context</div><div class="demo-nav">Providers</div><div class="demo-nav">Engine &amp; Sync</div></aside>
+      <div class="demo-main"><div class="demo-top"><strong id="demo-title">1 · Check local gateway</strong><span class="pill" id="demo-pill">LOCAL · OK</span></div><div class="demo-status"><span id="demo-caption">First verify the gateway and currently routable models.</span><b>✓ Gateway ready · 6 active model routes</b></div><div class="demo-models"><div class="demo-model"><b>ollama / qwen2.5-coder</b><i>● active · local</i></div><div class="demo-model"><b>openrouter / sonnet</b><i>● active · fallback enabled</i></div></div><div class="demo-progress" aria-hidden="true"></div></div>
+    </div>
+    <div class="steps" id="demo-steps" aria-live="polite"><div class="step active"><strong>01 · Init</strong>Prepare local config</div><div class="step"><strong>02 · Add</strong>Connect a model</div><div class="step"><strong>03 · Sync</strong>Update Antigravity</div><div class="step"><strong>04 · Verify</strong>Confirm active</div></div>
+  </section>
+
+  <section class="wrap section" id="troubleshoot"><div class="section-head"><div><div class="eyebrow">Fix it quickly</div><h2>“Unavailable” or restart errors?</h2></div></div>
+    <div class="faq">
+      <details open><summary>Model says “unavailable”</summary><p>Run <code>./cm-ai health</code> (Windows: <code>.\cm-ai.bat health</code>) and <code>./cm-ai list</code>. Confirm the provider key is present, the base URL is reachable, the exact model ID is accepted by the provider, and a fallback target is configured. For local models, start Ollama/LM Studio first and run Detect Local AI. Use <code>health --deep</code> only when you want the optional AGY-BYOM doctor checks.</p></details>
+      <details><summary>Port is already in use</summary><p>Read the startup error for the exact port. Change <code>GATEWAY_PORT</code> in <code>.env</code>, restart the gateway, then make sure the client base URL uses that port. Docker uses the same <code>GATEWAY_PORT</code> for its loopback publish.</p></details>
+      <details><summary>Model did not appear in Antigravity</summary><p>Run <code>./cm-ai sync</code> from a host terminal after installing AGY-BYOM. If settings show pending, save work and run <code>./cm-ai restart-antigravity</code> from outside Antigravity; the official bridge asks before a graceful restart. Then run <code>./cm-ai verify</code>.</p></details>
+      <details><summary>Restart command or AGY-BYOM executable missing</summary><p>The local gateway remains usable, but Antigravity sync/verification/restart needs the verified AGY-BYOM CLI installed and on PATH. If it is missing, save your work, close Antigravity normally from its menu, reopen it, and run <code>./cm-ai health</code>. Do not use <code>taskkill /F</code> or <code>kill -9</code> as the normal fix.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap section"><div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><div class="eyebrow">About &amp; credits</div><h2 style="margin:4px 0">Keshav Raj — Creative Mind Studios</h2><p class="muted" style="margin:0">CM AI Agent · integrated local gateway and Antigravity BYOM controls</p></div><a class="button" href="https://github.com/CM-Studio77/cm-ai-agent/blob/main/SETUP_GUIDE_HI.md">Hindi setup guide</a></div></section>
+</main>
+<footer class="wrap footer"><span>© 2026 Keshav Raj — Creative Mind Studios</span><span><a href="https://github.com/CM-Studio77/cm-ai-agent">Source</a> · <a href="https://github.com/CM-Studio77/cm-ai-agent/blob/main/VIDEO_DEMO_SCRIPT_HI.md">Hindi video script</a> · Local-first; no keys are submitted here.</span></footer>
+<script>
+(() => {
+  'use strict';
+  const form = document.querySelector('#config-form');
+  const output = document.querySelector('#builder-output');
+  const status = document.querySelector('#builder-status');
+  const noKey = document.querySelector('#no-key');
+  const keyField = document.querySelector('#api-key');
+  const shellQuote = (value) => "'" + String(value).replace(/'/g, "'\\''") + "'";
+  const psQuote = (value) => "'" + String(value).replace(/'/g, "''") + "'";
+
+  noKey.addEventListener('change', () => {
+    keyField.disabled = noKey.checked;
+    if (noKey.checked) keyField.value = '';
+  });
+  document.querySelector('#clear-key').addEventListener('click', () => {
+    keyField.value = '';
+    output.textContent = 'Key cleared. Generate again to create a key-free local command or enter a new key.';
+    status.textContent = 'API key cleared from this page.';
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const id = document.querySelector('#provider-id').value.trim();
+    const name = document.querySelector('#provider-name').value.trim();
+    const baseUrl = document.querySelector('#base-url').value.trim().replace(/\/+$/, '');
+    const model = document.querySelector('#model-id').value.trim();
+    const dialect = document.querySelector('#dialect').value;
+    const apiKey = keyField.value;
+    let parsed;
+    try { parsed = new URL(baseUrl); } catch { status.textContent = 'Enter a valid Base URL.'; return; }
+    if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) { status.textContent = 'Base URL must be http(s) and must not include credentials.'; return; }
+    if (!/^[A-Za-z0-9_-]{1,32}$/.test(id) || !name || !model) { status.textContent = 'Use a valid provider ID and provide both a display name and model ID.'; return; }
+    if (!noKey.checked && !apiKey) { status.textContent = 'Enter a key, or check the local no-key option.'; return; }
+    const flags = `--id ${psQuote(id)} --name ${psQuote(name)} --base-url ${psQuote(baseUrl)} --model ${psQuote(model)} --dialect ${psQuote(dialect)}`;
+    const unixFlags = `--id ${shellQuote(id)} --name ${shellQuote(name)} --base-url ${shellQuote(baseUrl)} --model ${shellQuote(model)} --dialect ${shellQuote(dialect)}`;
+    const authFlag = noKey.checked ? '--no-key' : '--api-key-env CM_AI_PROVIDER_KEY';
+    const keyBlock = noKey.checked ? '' : `$env:CM_AI_PROVIDER_KEY = ${psQuote(apiKey)}\n`;
+    const unixKeyBlock = noKey.checked ? '' : `export CM_AI_PROVIDER_KEY=${shellQuote(apiKey)}\n`;
+    output.textContent = `# Windows PowerShell\n${keyBlock}.\\cm-ai.bat add-model ${flags} ${authFlag} --sync\n\n# macOS / Linux / WSL2 / Termux\n${unixKeyBlock}./cm-ai add-model ${unixFlags} ${authFlag} --sync\n\n# After sync, run from a terminal outside Antigravity if the picker needs refresh:\n# Windows: .\\cm-ai.bat restart-antigravity\n# macOS/Linux: ./cm-ai restart-antigravity`;
+    status.textContent = 'Commands generated locally. Copy only into a trusted local terminal; the API key is not sent to this website.';
+  });
+
+  document.querySelectorAll('[data-copy]').forEach((button) => button.addEventListener('click', async () => {
+    const target = document.getElementById(button.dataset.copy);
+    const text = target?.innerText || target?.textContent || '';
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Copied';
+      setTimeout(() => { button.textContent = 'Copy'; }, 1400);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      const selection = window.getSelection();
+      selection.removeAllRanges(); selection.addRange(range);
+      button.textContent = 'Select, then copy';
+    }
+  }));
+
+  const demo = document.querySelector('#demo-window');
+  const pauseButton = document.querySelector('#pause-demo');
+  const titles = [
+    ['1 · Check local gateway', 'LOCAL · OK', 'First verify the gateway and currently routable models.'],
+    ['2 · Add a model', 'MODEL · READY', 'Provider endpoint and key are configured on this device.'],
+    ['3 · Sync Antigravity', 'SYNC · DONE', 'Active routes are sent to the local AGY-BYOM control plane.'],
+    ['4 · Verify the picker', 'PICKER · CHECK', 'Confirm catalog visibility before launching a chat.'],
+  ];
+  const steps = [...document.querySelectorAll('#demo-steps .step')];
+  let step = 0;
+  const cycle = () => {
+    step = (step + 1) % titles.length;
+    document.querySelector('#demo-title').textContent = titles[step][0];
+    document.querySelector('#demo-pill').textContent = titles[step][1];
+    document.querySelector('#demo-caption').textContent = titles[step][2];
+    steps.forEach((item, index) => item.classList.toggle('active', index === step));
+  };
+  const timer = setInterval(() => { if (demo.dataset.paused !== 'true') cycle(); }, 2800);
+  pauseButton.addEventListener('click', () => {
+    const paused = demo.dataset.paused !== 'true';
+    demo.dataset.paused = String(paused);
+    pauseButton.setAttribute('aria-pressed', String(paused));
+    pauseButton.textContent = paused ? 'Resume demo' : 'Pause demo';
+  });
+  window.addEventListener('pagehide', () => clearInterval(timer), { once: true });
+})();
+</script>
 </body>
 </html>

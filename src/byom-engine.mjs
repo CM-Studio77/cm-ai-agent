@@ -1,5 +1,5 @@
 /**
- * CM AI Agent v4.0.0 — CM Studio · CM-Studio77
+ * CM AI Agent v4.0.0 — Keshav Raj — Creative Mind Studios
  *
  * Embedded model-engine integration bridge.
  * Drives all official `agy-byom` CLI commands cleanly (no shell injection,
@@ -248,13 +248,22 @@ export async function updateByomSettings(opts = {}) {
   };
 }
 
-export async function syncHubToByom({ host = '127.0.0.1', port = 8000, gatewayApiKey = '', modelIds = [] } = {}) {
+export async function syncHubToByom({ host = '127.0.0.1', port = 8000, gatewayApiKey = '', modelIds = null } = {}) {
   invalidateByomCache();
-  const baseUrl = `http://${host}:${port}/v1`;
-  const modelsCsv = (modelIds.length ? modelIds : [
+  const rawHost = String(host || '127.0.0.1').trim().replace(/^\\[|\\]$/g, '');
+  const formattedHost = rawHost.includes(':') ? `[${rawHost}]` : rawHost;
+  const baseUrl = `http://${formattedHost}:${port}/v1`;
+  const defaultModels = [
     'auto', 'gemini-fast', 'gemini-pro', 'groq-fast', 'cerebras-fast', 'hf-free',
     'claude-smart', 'codex-code', 'openrouter-free', 'ollama-local', 'lmstudio-local', 'custom-proxy',
-  ]).join(',');
+  ];
+  const selectedModels = modelIds === null
+    ? defaultModels
+    : [...new Set(modelIds.map((id) => String(id || '').trim()).filter(Boolean))];
+  if (!selectedModels.length) {
+    return { ok: false, error: 'No active CM AI Agent models are available to sync. Configure a provider key or start a local runtime first.' };
+  }
+  const modelsCsv = selectedModels.join(',');
 
   const args = [
     'add-provider',

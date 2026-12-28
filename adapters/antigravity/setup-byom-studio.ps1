@@ -1,4 +1,4 @@
-﻿# CM AI Agent v4.0.0 — CM Studio · CM-Studio77
+﻿# CM AI Agent v4.0.0 — Keshav Raj — Creative Mind Studios
 # Registers CM AI Agent (http://127.0.0.1:8000/v1) inside
 # agy-byom / BYOM Studio and syncs Antigravity.
 # Reads GATEWAY_API_KEY from .env without printing it.

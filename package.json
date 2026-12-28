@@ -4,11 +4,13 @@
   "private": true,
   "type": "module",
   "main": "desktop/main.cjs",
-  "author": "CM Studio <190244177+CM-Studio77@users.noreply.github.com>",
-  "description": "CM AI Agent by CM Studio — a desktop-first local AI workspace with multi-provider routing, token and context insights, and voice tools.",
+  "bin": { "cm-ai": "./scripts/cm-ai.mjs" },
+  "author": "Keshav Raj — Creative Mind Studios",
+  "description": "CM AI Agent by Keshav Raj — Creative Mind Studios: a cross-platform local AI gateway, BYOM controls, and browser dashboard.",
   "engines": { "node": ">=20.0.0" },
   "scripts": {
     "start": "node src/server.mjs",
+    "cm-ai": "node scripts/cm-ai.mjs",
     "desktop": "electron .",
     "desktop:dir": "electron-builder --dir",
     "desktop:build": "electron-builder --win nsis",
@@ -35,7 +37,10 @@
       "scripts/**/*",
       "assets/**/*",
       ".env.example",
-      "restart_antigravity.bat"
+      "package.json"
+    ],
+    "extraFiles": [
+      { "from": "cm-ai.bat", "to": "cm-ai.bat" }
     ],
     "files": [
       "desktop/**/*",
@@ -46,7 +51,6 @@
       "adapters/**/*",
       "scripts/**/*",
       ".env.example",
-      "restart_antigravity.bat",
       "package.json"
     ],
     "win": {

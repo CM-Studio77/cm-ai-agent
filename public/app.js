@@ -1,4 +1,4 @@
-/* CM AI Agent v4.0.0 — CM Studio · CM-Studio77 */
+/* CM AI Agent v4.0.0 — Keshav Raj · Creative Mind Studios */
 (() => {
   'use strict';
 
@@ -9,7 +9,7 @@
     providers: ['Providers & Accounts', 'Manage connected accounts, cloud keys, and local runtimes'],
     voice: ['Chat & Voice Studio', 'Test models, microphone, speech recognition, and voice output'],
     engine: ['Connections & Controls', 'Routing settings, sync tools, updates, backups, and IDE configuration'],
-    about: ['About CM AI Agent', 'Desktop AI workspace by CM Studio · CM-Studio77'],
+    about: ['About CM AI Agent', 'Desktop AI workspace by Keshav Raj — Creative Mind Studios'],
   };
 
   let appState = null;

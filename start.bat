@@ -4,7 +4,7 @@ cd /d "%~dp0"
 
 echo ================================================================
 echo  CM AI Agent v4.0.0
-echo  Built by CM Studio ^| CM-Studio77
+echo  Credit: Keshav Raj ^| Creative Mind Studios
 echo ================================================================
 
 if not exist ".env" (
@@ -16,7 +16,14 @@ if not exist ".env" (
 where node >nul 2>nul
 if errorlevel 1 (
   echo [CM AI Agent] ERROR: Node.js 20+ not found in PATH.
-  echo Install from https://nodejs.org/ and re-run start.bat.
+  echo Install with: winget install --id OpenJS.NodeJS.LTS --exact
+  pause
+  exit /b 1
+)
+for /f %%V in ('node -p "Number(process.versions.node.split('.')[0])"') do set "NODE_MAJOR=%%V"
+if not defined NODE_MAJOR set "NODE_MAJOR=0"
+if %NODE_MAJOR% LSS 20 (
+  echo [CM AI Agent] ERROR: Node.js 20+ is required. Found major version %NODE_MAJOR%.
   pause
   exit /b 1
 )

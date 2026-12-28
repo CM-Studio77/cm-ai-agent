@@ -1,6 +1,6 @@
 {
   "appName": "CM AI Agent",
-  "author": "CM Studio · CM-Studio77",
+  "author": "Keshav Raj — Creative Mind Studios",
   "version": "2.0.0",
   "baseUrl": "http://127.0.0.1:8000/v1",
   "anthropicBaseUrl": "http://127.0.0.1:8000",

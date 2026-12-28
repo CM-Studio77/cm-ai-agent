@@ -1,5 +1,5 @@
 /**
- * CM AI Agent v4.0.0 — CM Studio · CM-Studio77
+ * CM AI Agent v4.0.0 — Keshav Raj · Creative Mind Studios
  *
  * Zero-dependency loopback-only AI gateway & local web dashboard exposing:
  *   - Web Dashboard UI       : GET  /  (and /dashboard)
@@ -141,6 +141,28 @@ function isLoopbackOrigin(origin) {
   return /^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/i.test(origin);
 }
 
+function isLoopbackHostHeader(hostHeader) {
+  if (!hostHeader) return false;
+  try {
+    const { hostname } = new URL(`http://${hostHeader}`);
+    return ['127.0.0.1', 'localhost', '[::1]', '::1'].includes(hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+function getPublicHost() {
+  const configuredHost = String(envState.env.GATEWAY_PUBLIC_HOST || config.host || '127.0.0.1').trim();
+  if (configuredHost === '0.0.0.0' || configuredHost === '::' || configuredHost === '::0') return '127.0.0.1';
+  return configuredHost.replace(/^\\[|\\]$/g, '') || '127.0.0.1';
+}
+
+function getPublicBaseUrl() {
+  const publicHost = getPublicHost();
+  const host = publicHost.includes(':') ? `[${publicHost}]` : publicHost;
+  return `http://${host}:${config.port}`;
+}
+
 function isAuthorized(req) {
   if (!config.gatewayApiKey) return true;
   const auth = req.headers.authorization || '';
@@ -153,11 +175,21 @@ function isAuthorized(req) {
 }
 
 function isAdminAllowed(req) {
-  if (!isLoopbackAddress(req.socket?.remoteAddress)) return false;
-  if (!isLoopbackOrigin(req.headers.origin)) return false;
+  const origin = req.headers.origin;
   const fetchSite = String(req.headers['sec-fetch-site'] || '').toLowerCase();
   if (fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'none') return false;
-  return true;
+
+  if (isLoopbackAddress(req.socket?.remoteAddress)) {
+    return isLoopbackOrigin(origin);
+  }
+
+  // Docker publishes the service only on host loopback. The browser reaches the
+  // container through a bridge address, so its peer IP is not loopback there.
+  // Require the explicit Docker opt-in plus loopback Host/Origin to preserve
+  // same-origin CSRF protection for that local-only port mapping.
+  return process.env.CM_AI_DOCKER_LOCAL_UI === 'true'
+    && isLoopbackHostHeader(req.headers.host)
+    && (!origin || isLoopbackOrigin(origin));
 }
 
 function setSecurityAndCors(req, res) {
@@ -370,9 +402,10 @@ function buildHealthPayload() {
     author: APP_META.creditLine,
     version: APP_META.version,
     startedAt,
+    pid: process.pid,
     uptimeSec: Math.round(process.uptime()),
-    endpoint: `http://${config.host}:${config.port}`,
-    baseUrl: `http://${config.host}:${config.port}/v1`,
+    endpoint: `${getPublicBaseUrl()}`,
+    baseUrl: `${getPublicBaseUrl()}/v1`,
     envFileLoaded: envState.envFileExists,
     authRequired: Boolean(config.gatewayApiKey),
     usingDefaultGatewayKey: config.usingDefaultGatewayKey,
@@ -534,8 +567,8 @@ async function buildDashboardState({ forceEngine = false } = {}) {
   const totalReadyModels = readyHubModels + readyOauthModels;
   const totalConfiguredProviders = health.configuredProviders + (cgConnected ? 1 : 0);
 
-  const baseUrl = `http://${config.host}:${config.port}/v1`;
-  const anthropicBaseUrl = `http://${config.host}:${config.port}`;
+  const baseUrl = `${getPublicBaseUrl()}/v1`;
+  const anthropicBaseUrl = `${getPublicBaseUrl()}`;
   const keyPlaceholder = config.gatewayApiKey ? maskSecret(config.gatewayApiKey) : '(open localhost - no key required)';
 
   return {
@@ -659,8 +692,8 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, {
         ...APP_META,
         status: 'running',
-        dashboard: `http://${config.host}:${config.port}`,
-        baseUrl: `http://${config.host}:${config.port}/v1`,
+        dashboard: `${getPublicBaseUrl()}`,
+        baseUrl: `${getPublicBaseUrl()}/v1`,
         endpoints: {
           health: '/health',
           usage: '/usage',
@@ -686,7 +719,7 @@ const server = http.createServer(async (req, res) => {
 
     // --- Public Health & Service Info ---
     if (req.method === 'GET' && pathname === '/api/info') {
-      return sendJson(res, 200, { ...APP_META, endpoint: `http://${config.host}:${config.port}`, baseUrl: `http://${config.host}:${config.port}/v1` });
+      return sendJson(res, 200, { ...APP_META, endpoint: `${getPublicBaseUrl()}`, baseUrl: `${getPublicBaseUrl()}/v1` });
     }
     if (req.method === 'GET' && pathname === '/health') {
       return sendJson(res, 200, buildHealthPayload());
@@ -760,7 +793,7 @@ const server = http.createServer(async (req, res) => {
           }
         }
         if (Object.prototype.hasOwnProperty.call(updates, 'GATEWAY_API_KEY')) {
-          await syncHubToByom({ host: config.host, port: config.port, gatewayApiKey: config.gatewayApiKey });
+          await syncHubToByom({ host: getPublicHost(), port: config.port, gatewayApiKey: config.gatewayApiKey, modelIds: buildHealthPayload().activeModels });
         }
         return sendJson(res, 200, {
           ok: true,
@@ -933,9 +966,10 @@ const server = http.createServer(async (req, res) => {
 
       if (req.method === 'POST' && pathname === '/api/engine/sync') {
         const out = await syncHubToByom({
-          host: config.host,
+          host: getPublicHost(),
           port: config.port,
           gatewayApiKey: config.gatewayApiKey,
+          modelIds: buildHealthPayload().activeModels,
         });
         invalidateByomCache();
         return sendJson(res, out.ok ? 200 : 500, {
@@ -975,9 +1009,10 @@ const server = http.createServer(async (req, res) => {
 
       if (req.method === 'POST' && pathname === '/api/agy-sync') {
         const out = await syncHubToByom({
-          host: config.host,
+          host: getPublicHost(),
           port: config.port,
           gatewayApiKey: config.gatewayApiKey,
+          modelIds: buildHealthPayload().activeModels,
         });
         return sendJson(res, out.ok ? 200 : 500, {
           ok: out.ok,
@@ -1121,8 +1156,8 @@ server.listen(config.port, config.host, () => {
   console.log('================================================================');
   console.log(` ${APP_META.fullTitle} v${APP_META.version}`);
   console.log(` Built by ${APP_META.creditLine}`);
-  console.log(` Dashboard : http://${config.host}:${config.port}`);
-  console.log(` Base URL  : http://${config.host}:${config.port}/v1`);
+  console.log(` Dashboard : ${getPublicBaseUrl()}`);
+  console.log(` Base URL  : ${getPublicBaseUrl()}/v1`);
   console.log(` .env file : ${envState.envFileExists ? 'loaded' : 'NOT FOUND (copy .env.example to .env)'}`);
   console.log(` Auth      : ${h.authRequired ? 'GATEWAY_API_KEY enabled' : 'disabled (open localhost)'}`);
   console.log(` Providers : ${h.configuredProviders}/${h.totalProviders} configured`);
@@ -1131,7 +1166,7 @@ server.listen(config.port, config.host, () => {
   console.log('================================================================');
   if (h.configuredProviders === 0) {
     console.log(' [!] No upstream API keys configured yet.');
-    console.log(`     Open http://${config.host}:${config.port} -> Providers tab to add a free key`);
+    console.log(`     Open ${getPublicBaseUrl()} -> Providers tab to add a free key`);
     console.log('     (Gemini, Groq, Cerebras, OpenRouter, HF) or enable local Ollama.');
   }
 });

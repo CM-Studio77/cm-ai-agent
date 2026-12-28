@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "defaults": {
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "max_tokens": 4096,
+    "timeout_ms": 60000
+  },
+  "providers": {
+    "gemini": {
+      "label": "Google Gemini (AI Studio)",
+      "dialect": "openai-compatible",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "apiKeyEnv": ["GEMINI_API_KEY", "GOOGLE_AI_STUDIO_KEY"],
+      "apiKeysListEnv": "GEMINI_API_KEYS",
+      "requiresKey": true,
+      "supportsStreamUsage": true,
+      "supportsTools": true,
+      "supportsFim": false
+    },
+    "groq": {
+      "label": "Groq",
+      "dialect": "openai-compatible",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "apiKeyEnv": ["GROQ_API_KEY"],
+      "apiKeysListEnv": "GROQ_API_KEYS",
+      "requiresKey": true,
+      "supportsStreamUsage": true,
+      "supportsTools": true,
+      "supportsFim": false
+    },
+    "openrouter": {
+      "label": "OpenRouter",
+      "dialect": "openai-compatible",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": ["OPENROUTER_API_KEY"],
+      "apiKeysListEnv": "OPENROUTER_API_KEYS",
+      "requiresKey": true,
+      "supportsStreamUsage": true,
+      "supportsTools": true,
+      "supportsFim": false,
+      "extraHeadersEnv": {
+        "HTTP-Referer": "OPENROUTER_SITE_URL",
+        "X-Title": "OPENROUTER_APP_NAME"
+      }
+    },
+    "anthropic": {
+      "label": "Anthropic Claude",
+      "dialect": "anthropic-messages",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "apiKeyEnv": ["ANTHROPIC_API_KEY"],
+      "apiKeysListEnv": "ANTHROPIC_API_KEYS",
+      "anthropicVersion": "2023-06-01",
+      "requiresKey": true,
+      "supportsStreamUsage": true,
+      "supportsTools": true,
+      "supportsFim": false
+    },
+    "openai": {
+      "label": "OpenAI",
+      "dialect": "openai-compatible",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": ["OPENAI_API_KEY"],
+      "apiKeysListEnv": "OPENAI_API_KEYS",
+      "requiresKey": true,
+      "supportsStreamUsage": true,
+      "supportsTools": true,
+      "supportsFim": false
+    },
+    "codestral": {
+      "label": "Mistral Codestral (FIM)",
+      "dialect": "openai-compatible",
+      "baseUrl": "https://codestral.mistral.ai/v1",
+      "fimEndpoint": "https://codestral.mistral.ai/v1/fim/completions",
+      "apiKeyEnv": ["CODESTRAL_API_KEY", "MISTRAL_API_KEY"],
+      "requiresKey": true,
+      "supportsStreamUsage": false,
+      "supportsTools": true,
+      "supportsFim": true
+    },
+    "ollama": {
+      "label": "Ollama (Local)",
+      "dialect": "openai-compatible",
+      "baseUrlEnv": "OLLAMA_BASE_URL",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "nativeBaseUrl": "http://127.0.0.1:11434",
+      "enabledEnv": "ENABLE_OLLAMA",
+      "requiresKey": false,
+      "supportsStreamUsage": true,
+      "supportsTools": true,
+      "supportsFim": true
+    },
+    "huggingface": {
+      "label": "Hugging Face Inference Router",
+      "dialect": "openai-compatible",
+      "baseUrl": "https://router.huggingface.co/v1",
+      "apiKeyEnv": ["HF_TOKEN", "HUGGINGFACE_API_KEY"],
+      "apiKeysListEnv": "HF_TOKENS",
+      "requiresKey": true,
+      "supportsStreamUsage": true,
+      "supportsTools": true,
+      "supportsFim": false
+    },
+    "cerebras": {
+      "label": "Cerebras Inference",
+      "dialect": "openai-compatible",
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "apiKeyEnv": ["CEREBRAS_API_KEY"],
+      "apiKeysListEnv": "CEREBRAS_API_KEYS",
+      "requiresKey": true,
+      "supportsStreamUsage": true,
+      "supportsTools": true,
+      "supportsFim": false
+    },
+    "lmstudio": {
+      "label": "LM Studio (Local)",
+      "dialect": "openai-compatible",
+      "baseUrlEnv": "LMSTUDIO_BASE_URL",
+      "baseUrl": "http://127.0.0.1:1234/v1",
+      "enabledEnv": "ENABLE_LMSTUDIO",
+      "requiresKey": false,
+      "supportsStreamUsage": true,
+      "supportsTools": true,
+      "supportsFim": false
+    },
+    "vllm": {
+      "label": "vLLM (Local)",
+      "dialect": "openai-compatible",
+      "baseUrlEnv": "VLLM_BASE_URL",
+      "baseUrl": "http://127.0.0.1:8001/v1",
+      "enabledEnv": "ENABLE_VLLM",
+      "requiresKey": false,
+      "supportsStreamUsage": true,
+      "supportsTools": true,
+      "supportsFim": false
+    },
+    "custom_proxy": {
+      "label": "Custom OpenAI-Compatible Proxy",
+      "dialect": "openai-compatible",
+      "baseUrlEnv": "CUSTOM_PROXY_BASE_URL",
+      "baseUrl": "http://127.0.0.1:31415/v1",
+      "apiKeyEnv": ["CUSTOM_PROXY_API_KEY"],
+      "enabledEnv": "ENABLE_CUSTOM_PROXY",
+      "requiresKey": false,
+      "supportsStreamUsage": true,
+      "supportsTools": true,
+      "supportsFim": false
+    }
+  },
+  "defaultFallbackChain": [
+    { "provider": "gemini", "model": "gemini-2.5-flash" },
+    { "provider": "groq", "model": "llama-3.3-70b-versatile" },
+    { "provider": "cerebras", "model": "llama-3.3-70b" },
+    { "provider": "openrouter", "model": "openrouter/auto" },
+    { "provider": "huggingface", "model": "meta-llama/Llama-3.1-8B-Instruct" },
+    { "provider": "anthropic", "model": "claude-sonnet-4-5-20250929" },
+    { "provider": "openai", "model": "gpt-4.1-mini" },
+    { "provider": "custom_proxy", "model": "auto" },
+    { "provider": "ollama", "model": "qwen2.5-coder:7b" },
+    { "provider": "lmstudio", "model": "local-model" },
+    { "provider": "vllm", "model": "local-model" }
+  ],
+  "models": [
+    {
+      "id": "auto",
+      "description": "Smart auto-routing with multi-provider fallback (recommended default)",
+      "contextWindow": 128000,
+      "maxOutputTokens": 8192,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 60000,
+      "capabilities": ["chat", "streaming", "tools"],
+      "targets": [
+        { "provider": "gemini", "model": "gemini-2.5-flash" },
+        { "provider": "groq", "model": "llama-3.3-70b-versatile" },
+        { "provider": "openrouter", "model": "openrouter/auto" },
+        { "provider": "anthropic", "model": "claude-sonnet-4-5-20250929" },
+        { "provider": "openai", "model": "gpt-4.1-mini" },
+        { "provider": "ollama", "model": "qwen2.5-coder:7b" }
+      ]
+    },
+    {
+      "id": "gemini-fast",
+      "description": "Google Gemini 2.5 Flash via official AI Studio OpenAI-compatible API",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 8192,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 60000,
+      "capabilities": ["chat", "streaming", "tools", "vision"],
+      "targets": [
+        { "provider": "gemini", "model": "gemini-2.5-flash" },
+        { "provider": "openrouter", "model": "google/gemini-2.5-flash" }
+      ]
+    },
+    {
+      "id": "gemini-pro",
+      "description": "Google Gemini 2.5 Pro for complex reasoning & architecture",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 8192,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 120000,
+      "capabilities": ["chat", "streaming", "tools", "reasoning", "vision"],
+      "targets": [
+        { "provider": "gemini", "model": "gemini-2.5-pro" },
+        { "provider": "openrouter", "model": "google/gemini-2.5-pro" }
+      ]
+    },
+    {
+      "id": "groq-fast",
+      "description": "Ultra-fast Groq inference (Llama 3.3 70B with Qwen/Mixtral fallback)",
+      "contextWindow": 131072,
+      "maxOutputTokens": 8192,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 45000,
+      "capabilities": ["chat", "streaming", "tools"],
+      "targets": [
+        { "provider": "groq", "model": "llama-3.3-70b-versatile" },
+        { "provider": "groq", "model": "qwen/qwen3-32b" },
+        { "provider": "groq", "model": "llama-3.1-8b-instant" }
+      ]
+    },
+    {
+      "id": "claude-smart",
+      "description": "Anthropic Claude Sonnet (with OpenRouter & Gemini fallback)",
+      "contextWindow": 200000,
+      "maxOutputTokens": 8192,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 120000,
+      "capabilities": ["chat", "streaming", "tools", "reasoning"],
+      "targets": [
+        { "provider": "anthropic", "model": "claude-sonnet-4-5-20250929" },
+        { "provider": "openrouter", "model": "anthropic/claude-sonnet-4.5" },
+        { "provider": "gemini", "model": "gemini-2.5-pro" }
+      ]
+    },
+    {
+      "id": "claude-opus",
+      "description": "Anthropic Claude Opus for hardest engineering tasks",
+      "contextWindow": 200000,
+      "maxOutputTokens": 8192,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 180000,
+      "capabilities": ["chat", "streaming", "tools", "reasoning"],
+      "targets": [
+        { "provider": "anthropic", "model": "claude-opus-4-1-20250805" },
+        { "provider": "openrouter", "model": "anthropic/claude-opus-4.1" },
+        { "provider": "anthropic", "model": "claude-sonnet-4-5-20250929" }
+      ]
+    },
+    {
+      "id": "claude-haiku",
+      "description": "Anthropic Claude Haiku for low-latency helper tasks",
+      "contextWindow": 200000,
+      "maxOutputTokens": 4096,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 45000,
+      "capabilities": ["chat", "streaming", "tools"],
+      "targets": [
+        { "provider": "anthropic", "model": "claude-3-5-haiku-20241022" },
+        { "provider": "groq", "model": "llama-3.1-8b-instant" },
+        { "provider": "gemini", "model": "gemini-2.5-flash" }
+      ]
+    },
+    {
+      "id": "codex-code",
+      "description": "Coding model for Codex CLI / Chat / Agent edits (OpenAI -> OpenRouter -> Gemini -> Groq)",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16384,
+      "temperature": 0.1,
+      "topP": 0.95,
+      "timeoutMs": 120000,
+      "capabilities": ["chat", "streaming", "tools", "code"],
+      "targets": [
+        { "provider": "openai", "model": "gpt-4.1" },
+        { "provider": "openrouter", "model": "openai/gpt-4.1" },
+        { "provider": "gemini", "model": "gemini-2.5-pro" },
+        { "provider": "groq", "model": "llama-3.3-70b-versatile" }
+      ]
+    },
+    {
+      "id": "codex-fim",
+      "description": "Fill-in-the-Middle (FIM) code autocomplete (Codestral -> Ollama -> fast chat fallback)",
+      "contextWindow": 32768,
+      "maxOutputTokens": 512,
+      "temperature": 0.0,
+      "topP": 0.95,
+      "timeoutMs": 15000,
+      "capabilities": ["fim", "completion", "streaming"],
+      "targets": [
+        { "provider": "codestral", "model": "codestral-latest" },
+        { "provider": "ollama", "model": "qwen2.5-coder:7b" },
+        { "provider": "groq", "model": "llama-3.1-8b-instant" },
+        { "provider": "gemini", "model": "gemini-2.5-flash" }
+      ]
+    },
+    {
+      "id": "openrouter-free",
+      "description": "OpenRouter free-tier router (adjust model ID in config/models.json if desired)",
+      "contextWindow": 128000,
+      "maxOutputTokens": 4096,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 60000,
+      "capabilities": ["chat", "streaming", "tools"],
+      "targets": [
+        { "provider": "openrouter", "model": "meta-llama/llama-3.3-70b-instruct:free" },
+        { "provider": "openrouter", "model": "qwen/qwen3-coder:free" },
+        { "provider": "openrouter", "model": "openrouter/auto" }
+      ]
+    },
+    {
+      "id": "ollama-local",
+      "description": "Offline local inference via Ollama (set ENABLE_OLLAMA=true in .env)",
+      "contextWindow": 32768,
+      "maxOutputTokens": 4096,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 120000,
+      "capabilities": ["chat", "streaming", "tools", "fim", "offline"],
+      "targets": [
+        { "provider": "ollama", "model": "qwen2.5-coder:7b" },
+        { "provider": "ollama", "model": "llama3.2:latest" }
+      ]
+    },
+    {
+      "id": "hf-free",
+      "description": "Hugging Face Inference Providers router (set HF_TOKEN in .env)",
+      "contextWindow": 128000,
+      "maxOutputTokens": 4096,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 60000,
+      "capabilities": ["chat", "streaming", "tools"],
+      "targets": [
+        { "provider": "huggingface", "model": "meta-llama/Llama-3.1-8B-Instruct" },
+        { "provider": "huggingface", "model": "deepseek-ai/DeepSeek-R1:fastest" }
+      ]
+    },
+    {
+      "id": "cerebras-fast",
+      "description": "Ultra-fast Cerebras Inference (set CEREBRAS_API_KEY in .env)",
+      "contextWindow": 128000,
+      "maxOutputTokens": 8192,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 45000,
+      "capabilities": ["chat", "streaming", "tools"],
+      "targets": [
+        { "provider": "cerebras", "model": "llama-3.3-70b" },
+        { "provider": "cerebras", "model": "qwen-3.8-27b" }
+      ]
+    },
+    {
+      "id": "lmstudio-local",
+      "description": "Offline local inference via LM Studio (set ENABLE_LMSTUDIO=true in .env)",
+      "contextWindow": 32768,
+      "maxOutputTokens": 4096,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 120000,
+      "capabilities": ["chat", "streaming", "tools", "offline"],
+      "targets": [
+        { "provider": "lmstudio", "model": "local-model" }
+      ]
+    },
+    {
+      "id": "vllm-local",
+      "description": "Local vLLM OpenAI-compatible server on port 8001 (set ENABLE_VLLM=true in .env)",
+      "contextWindow": 32768,
+      "maxOutputTokens": 4096,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 120000,
+      "capabilities": ["chat", "streaming", "tools", "offline"],
+      "targets": [
+        { "provider": "vllm", "model": "local-model" }
+      ]
+    },
+    {
+      "id": "custom-proxy",
+      "description": "Pluggable OpenAI-compatible proxy endpoint (e.g. FreeLLMAPI at 127.0.0.1:31415/v1; set ENABLE_CUSTOM_PROXY=true in .env)",
+      "contextWindow": 128000,
+      "maxOutputTokens": 8192,
+      "temperature": 0.2,
+      "topP": 0.95,
+      "timeoutMs": 90000,
+      "capabilities": ["chat", "streaming", "tools"],
+      "targets": [
+        { "provider": "custom_proxy", "model": "auto" }
+      ]
+    }
+  ]
+}

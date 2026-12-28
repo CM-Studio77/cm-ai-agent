@@ -1,0 +1,61 @@
+# Continue config.yaml (~/.continue/config.yaml)
+# Set env var AI_HUB_API_KEY to match GATEWAY_API_KEY in .env (never commit real keys).
+name: Universal AI Hub
+version: 1.0.0
+schema: v1
+
+models:
+  - name: Auto (Multi-Provider Fallback)
+    provider: openai
+    model: auto
+    apiBase: http://127.0.0.1:8000/v1
+    apiKey: ${{ secrets.AI_HUB_API_KEY }}
+    roles:
+      - chat
+      - edit
+      - apply
+
+  - name: Gemini Fast
+    provider: openai
+    model: gemini-fast
+    apiBase: http://127.0.0.1:8000/v1
+    apiKey: ${{ secrets.AI_HUB_API_KEY }}
+    roles:
+      - chat
+      - edit
+
+  - name: Groq Fast
+    provider: openai
+    model: groq-fast
+    apiBase: http://127.0.0.1:8000/v1
+    apiKey: ${{ secrets.AI_HUB_API_KEY }}
+    roles:
+      - chat
+      - edit
+
+  - name: Claude Smart
+    provider: openai
+    model: claude-smart
+    apiBase: http://127.0.0.1:8000/v1
+    apiKey: ${{ secrets.AI_HUB_API_KEY }}
+    roles:
+      - chat
+      - edit
+
+  - name: Codex FIM Autocomplete
+    provider: openai
+    model: codex-fim
+    apiBase: http://127.0.0.1:8000/v1
+    apiKey: ${{ secrets.AI_HUB_API_KEY }}
+    roles:
+      - autocomplete
+
+  - name: Ollama Local (Offline)
+    provider: openai
+    model: ollama-local
+    apiBase: http://127.0.0.1:8000/v1
+    apiKey: local-unused
+    roles:
+      - chat
+      - edit
+      - autocomplete

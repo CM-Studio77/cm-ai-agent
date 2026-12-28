@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CM AI Agent — Desktop AI Workspace · CM Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="/favicon.svg" alt="" width="38" height="38" />
+        </div>
+        <div class="brand-text">
+          <h1>CM AI Agent</h1>
+          <span class="edition-badge">Desktop AI Workspace · v4.0.0</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="overview">
+          <span class="nav-dot"></span>Command Center
+        </button>
+        <button class="nav-btn" data-tab="models">
+          <span class="nav-dot"></span>All Models <span class="nav-pill" id="nav-models-count">0</span>
+        </button>
+        <button class="nav-btn" data-tab="tokens">
+          <span class="nav-dot"></span>Tokens &amp; Context <span class="nav-pill" id="nav-context-count">0</span>
+        </button>
+        <button class="nav-btn" data-tab="providers">
+          <span class="nav-dot"></span>Providers &amp; Accounts <span class="nav-pill" id="nav-providers-count">0</span>
+        </button>
+        <button class="nav-btn" data-tab="voice">
+          <span class="nav-dot"></span>Chat &amp; Voice Studio
+        </button>
+        <button class="nav-btn" data-tab="engine">
+          <span class="nav-dot"></span>Engine &amp; Connect
+        </button>
+        <button class="nav-btn" data-tab="about">
+          <span class="nav-dot"></span>About / Credits
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="live-status" id="sidebar-status">
+          <span class="pulse-dot offline" id="status-dot"></span>
+          <span id="status-text">Initializing unified hub...</span>
+        </div>
+        <div class="credit-mini">
+          <div class="credit-name">CM Studio</div>
+          <div class="credit-studio">CM-Studio77</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Command Center</h2>
+          <p class="subtitle" id="page-subtitle">Your desktop-first workspace for connected AI models, usage, and voice tools</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="timer-chip" title="Automatic 60-minute local counter & cooldown reset countdown">
+            <span class="timer-label">Auto-Reset</span>
+            <strong id="topbar-countdown">--m --s</strong>
+          </div>
+          <button class="btn btn-secondary" id="btn-refresh">Refresh</button>
+          <button class="btn btn-primary" id="btn-sync-all">Sync All</button>
+        </div>
+      </header>
+
+      <div class="alert-banner hidden" id="hub-key-alert">
+        <div>
+          <strong>Pro Tip: Activate all 16 Hub fallback aliases with 1 free key</strong>
+          <p>Your ChatGPT OAuth models are ready right now (if connected), while Hub aliases (<code>auto</code>, <code>gemini-fast</code>, <code>groq-fast</code>, etc.) need at least one free API key or local Ollama enabled inside <b>Providers &amp; Accounts</b>.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-go-providers">Add Free Key</button>
+      </div>
+
+      <section class="desktop-hero" aria-label="Welcome">
+        <div class="desktop-hero-copy">
+          <span class="eyebrow"><span class="pulse-dot online"></span> DESKTOP WORKSPACE</span>
+          <h2>One workspace.<br /><span>Every model in reach.</span></h2>
+          <p>Monitor usage, compare context limits, connect providers, and test models without leaving your desktop console.</p>
+        </div>
+        <div class="desktop-hero-side">
+          <div class="hero-orbit" aria-hidden="true"><span>CM</span><i></i><i></i><i></i></div>
+          <div class="hero-live-card"><span class="muted">Workspace</span><strong>CM AI Agent</strong><small>Local · Private · Ready</small></div>
+        </div>
+      </section>
+
+      <!-- TAB 1: COMMAND CENTER -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <span class="kpi-label">Active Providers</span>
+            <div class="kpi-value"><span id="kpi-providers">0</span><small id="kpi-providers-total">/13</small></div>
+            <span class="kpi-foot" id="kpi-providers-note">Hub APIs + ChatGPT OAuth pool</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Ready Models (Merged)</span>
+            <div class="kpi-value"><span id="kpi-models">0</span><small id="kpi-models-total">/18</small></div>
+            <span class="kpi-foot" id="kpi-models-note">OAuth + Hub primary/fallback</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Hourly Tokens / In-Flight</span>
+            <div class="kpi-value"><span id="kpi-tokens">0</span><small id="kpi-inflight"> · 0 live</small></div>
+            <span class="kpi-foot" id="kpi-requests-note">0 requests · 0 errors · 0 fallbacks</span>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-row">
+              <span class="kpi-label">60-Min Auto Reset</span>
+              <button class="link-btn" id="btn-reset-quota">Reset now</button>
+            </div>
+            <div class="kpi-value countdown-lg" id="kpi-countdown">--m --s</div>
+            <div class="progress-track"><div class="progress-fill" id="kpi-reset-bar" style="width:0%"></div></div>
+            <span class="kpi-foot" id="kpi-reset-note">Auto-resets counters &amp; cooldowns</span>
+          </div>
+        </div>
+
+        <!-- Unified Embedded Engine Control Strip -->
+        <div class="card engine-strip">
+          <div class="engine-strip-left">
+            <div class="engine-strip-title">
+              <h3>Connected Model Engine</h3>
+              <span class="badge badge-slate" id="engine-live-badge">Checking...</span>
+              <span class="badge badge-slate" id="engine-sync-badge">Sync...</span>
+            </div>
+            <div class="engine-health-pills" id="engine-health-pills">
+              <span class="muted">Loading unified provider health &amp; circuit breakers...</span>
+            </div>
+          </div>
+          <div class="engine-strip-actions">
+            <button class="btn btn-secondary btn-sm" id="btn-detect-local">Detect Local AI</button>
+            <button class="btn btn-secondary btn-sm" id="btn-run-doctor">Doctor Check</button>
+            <button class="btn btn-primary btn-sm" id="btn-run-fix">Auto-Repair (Fix)</button>
+          </div>
+        </div>
+        <pre class="sync-output hidden" id="engine-action-log"></pre>
+
+        <div class="section-head">
+          <h3>One-Click Connection Details</h3>
+          <span class="muted">Use these exact loopback values in Antigravity, Cursor, Cline, Codex &amp; Claude</span>
+        </div>
+
+        <div class="copy-grid">
+          <div class="card copy-card">
+            <label>OpenAI-Compatible Base URL</label>
+            <div class="copy-row">
+              <code id="copy-base-url">http://127.0.0.1:8000/v1</code>
+              <button class="btn btn-chip" data-copy-target="copy-base-url">Copy</button>
+            </div>
+          </div>
+          <div class="card copy-card">
+            <label>Anthropic Base URL (Claude Code)</label>
+            <div class="copy-row">
+              <code id="copy-anthropic-url">http://127.0.0.1:8000</code>
+              <button class="btn btn-chip" data-copy-target="copy-anthropic-url">Copy</button>
+            </div>
+          </div>
+          <div class="card copy-card">
+            <label>Recommended Model Alias</label>
+            <div class="copy-row">
+              <code id="copy-default-model">auto</code>
+              <button class="btn btn-chip" data-copy-target="copy-default-model">Copy</button>
+            </div>
+          </div>
+          <div class="card copy-card">
+            <label>Local Gateway API Key (<code>GATEWAY_API_KEY</code>)</label>
+            <div class="copy-row">
+              <code id="copy-local-key">••••••</code>
+              <div class="copy-btns">
+                <button class="btn btn-chip" id="btn-reveal-key">Show</button>
+                <button class="btn btn-chip" id="btn-copy-key">Copy</button>
+              </div>
+            </div>
+            <small class="hint" id="local-key-hint">Stored locally in .env — never committed to Git.</small>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>Live Runtime Probes</h3>
+              <button class="btn btn-secondary btn-sm" id="btn-probe">Probe Now</button>
+            </div>
+            <div id="probe-results" class="probe-grid">
+              <div class="muted">Checking local runtimes (Ollama, LM Studio, vLLM, Custom Proxy) and connected model engine...</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Antigravity Sync Overview</h3>
+              <button class="btn btn-chip" data-nav-jump="engine">Routing &amp; Restart</button>
+            </div>
+            <div id="sync-summary-grid" class="probe-grid">
+              <div class="muted">Connection status, local model runtimes, and sync health.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Recent Requests (Metadata Only — Prompts Never Logged)</h3>
+            <span class="muted" id="cooldown-badge">No active cooldowns</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Model Alias</th>
+                  <th>Provider / Model</th>
+                  <th>Status</th>
+                  <th>Tokens</th>
+                  <th>Latency</th>
+                </tr>
+              </thead>
+              <tbody id="recent-tbody">
+                <tr><td colspan="6" class="empty-cell">No requests recorded in the current 1-hour window yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOKEN & CONTEXT EXPLORER -->
+      <section class="tab-panel" id="tab-tokens">
+        <div class="token-intro card">
+          <div>
+            <span class="eyebrow">MODEL INTELLIGENCE</span>
+            <h3>Tokens &amp; Context Explorer</h3>
+            <p class="muted">See this hour's token use beside every model's configured input window and maximum response size.</p>
+          </div>
+          <div class="token-window-pill"><span>Usage window</span><strong id="token-window-range">--</strong></div>
+        </div>
+
+        <div class="kpi-grid token-kpi-grid">
+          <div class="card kpi-card"><span class="kpi-label">Prompt Tokens</span><div class="kpi-value" id="token-prompt-total">0</div><span class="kpi-foot">Input sent to models</span></div>
+          <div class="card kpi-card"><span class="kpi-label">Completion Tokens</span><div class="kpi-value" id="token-completion-total">0</div><span class="kpi-foot">Model responses generated</span></div>
+          <div class="card kpi-card"><span class="kpi-label">Total This Window</span><div class="kpi-value" id="token-total">0</div><span class="kpi-foot" id="token-request-count">0 requests</span></div>
+          <div class="card kpi-card"><span class="kpi-label">Local Soft Limit</span><div class="kpi-value token-limit-value" id="token-soft-limit">Unlimited</div><div class="progress-track"><div class="progress-fill" id="token-limit-bar" style="width:0%"></div></div><span class="kpi-foot" id="token-soft-limit-note">Upstream provider limits still apply</span></div>
+        </div>
+
+        <div class="two-col token-detail-grid">
+          <div class="card">
+            <div class="card-header"><div><h3>Usage by Model</h3><p class="muted">Observed during the current tracking window</p></div></div>
+            <div class="usage-list" id="usage-by-model"><div class="empty-cell">No usage recorded yet.</div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><h3>Usage by Provider</h3><p class="muted">Prompt + completion totals per provider</p></div></div>
+            <div class="usage-list" id="usage-by-provider"><div class="empty-cell">No usage recorded yet.</div></div>
+          </div>
+        </div>
+
+        <div class="card context-card">
+          <div class="context-head">
+            <div><h3>Model Context &amp; Output Limits</h3><p class="muted">Input context is the combined prompt, history, and tool payload budget. Output is the configured response ceiling.</p></div>
+            <div class="context-summary"><span id="context-model-count">0 models</span><span>·</span><span>Largest context <strong id="context-largest">—</strong></span></div>
+          </div>
+          <div class="toolbar context-toolbar">
+            <input id="context-search" type="search" placeholder="Filter by model, provider, or capability..." />
+            <select id="context-sort" aria-label="Sort model context limits">
+              <option value="context-desc">Largest context first</option>
+              <option value="output-desc">Largest output first</option>
+              <option value="name-asc">Model name A–Z</option>
+            </select>
+          </div>
+          <div class="table-wrap context-table-wrap">
+            <table class="data-table context-table">
+              <thead><tr><th>Model</th><th>Input context</th><th>Max output</th><th>Current status</th><th>Route / targets</th><th>Capabilities</th></tr></thead>
+              <tbody id="context-tbody"><tr><td colspan="6" class="empty-cell">Loading model metadata…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="context-footnote"><strong>How to read this:</strong> context is not the same as a per-message token allowance. Runtime/provider limits can be lower than the configured alias metadata. Token accounting uses upstream usage when available and an approximate character-based estimate when the provider omits it. Prompt content is not stored in usage history.</div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ALL MODELS (UNIFIED MATRIX) -->
+      <section class="tab-panel" id="tab-models">
+        <div class="toolbar">
+          <input id="model-search" type="search" placeholder="Search all merged models (ChatGPT OAuth, Gemini, Groq, Claude, Ollama)..." />
+          <div class="filter-pills">
+            <button class="pill active" data-model-filter="all">All</button>
+            <button class="pill" data-model-filter="ready">Ready Now</button>
+            <button class="pill" data-model-filter="oauth">ChatGPT OAuth</button>
+            <button class="pill" data-model-filter="hub">Hub Routed</button>
+            <button class="pill" data-model-filter="picker">In Picker</button>
+            <button class="pill" data-model-filter="offline">Offline</button>
+          </div>
+        </div>
+        <div id="tool-test-banner" class="sync-output hidden"></div>
+        <div class="models-grid" id="models-grid"></div>
+      </section>
+
+      <!-- TAB 3: PROVIDERS & ACCOUNTS -->
+      <section class="tab-panel" id="tab-providers">
+        <!-- Unified ChatGPT Subscription OAuth Pool Card -->
+        <div class="card spotlight-card" id="chatgpt-pool-card">
+          <div class="card-header">
+            <div>
+              <h3>ChatGPT Subscription OAuth Pool <span class="badge badge-cyan" id="cg-pool-badge">Checking...</span></h3>
+              <p class="muted" style="margin:3px 0 0;">Manage connected subscription accounts and models from this workspace.</p>
+            </div>
+            <div class="voice-btn-row" style="margin:0;">
+              <button class="btn btn-secondary btn-sm" id="btn-cg-reset">Reset Cooldown</button>
+              <button class="btn btn-primary btn-sm" id="btn-cg-sync">Sync OAuth Models</button>
+            </div>
+          </div>
+          <div id="cg-accounts-list" class="cg-accounts">
+            <div class="muted">Loading connected ChatGPT accounts...</div>
+          </div>
+          <div class="cg-pool-controls">
+            <div class="inline-field">
+              <label for="cg-strategy">Pool Strategy</label>
+              <select id="cg-strategy">
+                <option value="fill-first">fill-first</option>
+                <option value="round-robin">round-robin</option>
+              </select>
+            </div>
+            <div class="inline-field">
+              <label for="cg-sticky">Sticky Limit</label>
+              <input id="cg-sticky" type="number" min="1" max="20" value="3" style="width:90px;" />
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-cg-save-pool">Save Pool Strategy</button>
+            <button class="btn btn-chip" data-copy-raw="agy-byom chatgpt login --mode codex">Copy Sign-in Command</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h3>Cloud API Keys &amp; Local Offline Runtimes</h3>
+            <span class="muted">Saved locally in <code>.env</code> and hot-reloaded immediately. Optional: also register a saved key with connected model services.</span>
+          </div>
+          <div class="voice-btn-row" style="margin:0;">
+            <label class="inline-check mirror-toggle" title="Also register the saved key with connected model services">
+              <input id="chk-mirror-byom" type="checkbox" /> Also register key with connected services
+            </label>
+            <button class="btn btn-secondary" id="btn-detect-local-2">Detect Local AI</button>
+            <button class="btn btn-primary" id="btn-toggle-custom-form">+ Add Custom Endpoint</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="custom-provider-card">
+          <div class="card-header">
+            <h3>Add / Update Custom OpenAI-Compatible Provider</h3>
+            <button class="link-btn" id="btn-close-custom-form">Close</button>
+          </div>
+          <form id="custom-provider-form" class="custom-grid">
+            <div><label>Provider Name</label><input id="cp-name" required placeholder="e.g. DeepSeek API" /></div>
+            <div><label>Model Alias</label><input id="cp-alias" placeholder="e.g. deepseek-chat" /></div>
+            <div><label>Base URL</label><input id="cp-url" required placeholder="https://api.deepseek.com/v1" /></div>
+            <div><label>Default Model ID</label><input id="cp-model" required placeholder="deepseek-chat" /></div>
+            <div>
+              <label>API Dialect</label>
+              <select id="cp-dialect">
+                <option value="openai-compatible">openai-compatible</option>
+                <option value="anthropic-messages">anthropic-messages</option>
+              </select>
+            </div>
+            <div><label>API Key (saved to .env only)</label><input id="cp-key" type="password" placeholder="Optional for local servers" autocomplete="off" /></div>
+            <div class="custom-actions">
+              <label class="inline-check"><input id="cp-req-key" type="checkbox" checked /> Requires API Key</label>
+              <button type="submit" class="btn btn-primary">Save Custom Provider</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="providers-grid" id="providers-grid"></div>
+      </section>
+
+      <!-- TAB 4: CHAT & VOICE STUDIO -->
+      <section class="tab-panel" id="tab-voice">
+        <div class="card chat-card">
+          <div class="card-header">
+            <h3>Direct Model Quick Chat Tester</h3>
+            <span class="muted">Tests Hub routing live with fallback provider badge, latency &amp; token count.</span>
+          </div>
+          <div class="chat-controls">
+            <div><label for="chat-model">Hub Model Alias</label><select id="chat-model"></select></div>
+            <div><label for="chat-max-tokens">Max Tokens</label><input id="chat-max-tokens" type="number" min="16" max="2048" value="256" /></div>
+            <div><label for="chat-system">System Prompt (optional)</label><input id="chat-system" type="text" placeholder="You are a concise coding assistant." /></div>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-empty">Send a prompt or click <b>Mic</b> to speak directly through your local Hub router.</div>
+          </div>
+          <form id="chat-form" class="chat-input-row">
+            <textarea id="chat-prompt" rows="2" placeholder="Ask anything or click Mic to speak..."></textarea>
+            <button type="button" class="btn btn-secondary" id="btn-chat-mic" title="Speak prompt using microphone">Mic</button>
+            <button type="submit" class="btn btn-primary" id="btn-chat-send">Send Test</button>
+          </form>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>Microphone Test &amp; Live Level Meter</h3>
+              <span class="badge badge-slate" id="mic-status-badge">Idle</span>
+            </div>
+            <p class="muted">Confirms your physical mic &amp; browser permission locally (zero API keys needed).</p>
+            <div class="meter-track"><div class="meter-fill" id="mic-meter-fill" style="width:0%"></div></div>
+            <div class="voice-meta" id="mic-device-info">Click <b>Test Mic</b> to inspect your active microphone.</div>
+            <div class="voice-btn-row">
+              <button class="btn btn-primary" id="btn-mic-test">Test Mic</button>
+              <button class="btn btn-secondary" id="btn-mic-stop" disabled>Stop Meter</button>
+            </div>
+            <div class="tip-box">
+              <strong>If Mic says "not allowed" / "unavailable":</strong>
+              <ol>
+                <li>Address bar lock/tune icon → set <b>Microphone = Allow</b>.</li>
+                <li><code>Win + I</code> → Privacy &amp; security → <b>Microphone</b> → enable access for apps &amp; desktop apps.</li>
+                <li>Verify input device (<code>Microphone (Realtek(R) Audio)</code> or headset) is not muted.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Voice Controls &amp; Cloud Whisper</h3>
+              <span class="badge badge-green" id="audio-caps-badge">Browser Voice Ready</span>
+            </div>
+            <div class="mini-form">
+              <div class="form-row">
+                <label for="voice-lang">Language</label>
+                <select id="voice-lang">
+                  <option value="en-IN">English (India) — en-IN</option>
+                  <option value="hi-IN">Hindi (India) — hi-IN</option>
+                  <option value="en-US">English (US) — en-US</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="tts-voice">Speaker Voice</label>
+                <select id="tts-voice"><option value="">Loading system voices...</option></select>
+              </div>
+              <div class="form-row">
+                <label for="tts-rate">Speech Speed (<span id="tts-rate-val">1.0</span>x)</label>
+                <input id="tts-rate" type="range" min="0.7" max="1.6" step="0.1" value="1.0" />
+              </div>
+              <div class="form-check"><input id="voice-auto-speak" type="checkbox" checked /><label for="voice-auto-speak">Auto-speak AI replies aloud</label></div>
+              <div class="form-check"><input id="voice-auto-send" type="checkbox" checked /><label for="voice-auto-send">Auto-send transcript to selected model</label></div>
+              <div class="voice-btn-row">
+                <button class="btn btn-secondary btn-sm" id="btn-tts-test">Test Voice</button>
+                <button class="btn btn-danger btn-sm" id="btn-tts-stop">Stop Speech</button>
+              </div>
+            </div>
+            <div class="hint" id="cloud-audio-hint">Add GROQ_API_KEY (free tier) or OPENAI_API_KEY to activate Whisper STT.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Hands-Free Voice Conversation</h3>
+            <div class="voice-btn-row" style="margin:0;">
+              <select id="voice-model" style="width:190px;"></select>
+              <button class="btn btn-primary" id="btn-voice-listen">Start Listening</button>
+              <button class="btn btn-secondary" id="btn-voice-whisper">Record (Whisper)</button>
+            </div>
+          </div>
+          <div class="voice-transcript" id="voice-transcript">Click <b>Start Listening</b> for zero-key Speech-to-Text, or <b>Record (Whisper)</b> with a Groq/OpenAI key.</div>
+          <div class="chat-messages" id="voice-log" style="min-height:150px;"><div class="chat-empty">Voice replies appear here.</div></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ENGINE & CONNECT -->
+      <section class="tab-panel" id="tab-engine">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><h3>Gateway Router Settings (<code>.env</code>)</h3></div>
+            <form id="settings-form" class="mini-form">
+              <div class="form-row"><label for="set-reset-mins">Reset interval (minutes)</label><input id="set-reset-mins" type="number" min="1" max="1440" value="60" /></div>
+              <div class="form-row"><label for="set-soft-limit">Hourly soft token limit (0 = unlimited)</label><input id="set-soft-limit" type="number" min="0" step="1000" value="0" /></div>
+              <div class="form-row"><label for="set-local-key">Update Local Gateway Key</label><input id="set-local-key" type="password" placeholder="Leave blank to keep current" autocomplete="off" /></div>
+              <div class="form-check"><input id="set-auto-fallback" type="checkbox" checked /><label for="set-auto-fallback">Enable automatic fallback routing across active providers</label></div>
+              <button type="submit" class="btn btn-primary btn-sm">Save to .env &amp; Hot-Reload</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Routing &amp; Proxy Settings</h3></div>
+            <form id="byom-settings-form" class="mini-form">
+              <div class="form-row"><label for="byom-proxy-url">Outbound Proxy URL</label><input id="byom-proxy-url" type="text" placeholder="http://127.0.0.1:7890 or socks5://..." /></div>
+              <div class="form-row"><label for="byom-fallback-statuses">Extra Fallback Statuses</label><input id="byom-fallback-statuses" type="text" placeholder="e.g. 402,4xx,5xx (408/429 always on)" /></div>
+              <div class="voice-btn-row" style="margin-top:4px;">
+                <button type="submit" class="btn btn-primary btn-sm">Apply Engine Settings</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-proxy">Clear Proxy</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-fallback">Clear Fallbacks</button>
+              </div>
+            </form>
+            <div class="hint" id="byom-hidden-hint">Hidden models stay routable but are omitted from the Antigravity dropdown.</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>Engine Health, Self-Repair &amp; Updates</h3>
+              <span class="badge badge-slate" id="engine-version-badge">v--</span>
+            </div>
+            <div class="voice-btn-row">
+              <button class="btn btn-secondary btn-sm" id="btn-eng-doctor">Run Doctor</button>
+              <button class="btn btn-primary btn-sm" id="btn-eng-fix">Auto-Repair (Fix)</button>
+              <button class="btn btn-secondary btn-sm" id="btn-eng-check-update">Check Engine Updates</button>
+              <button class="btn btn-chip hidden" id="btn-eng-apply-update">Update Now</button>
+            </div>
+            <pre class="sync-output hidden" id="engine-diag-output"></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Redacted Config Backup &amp; Transfer</h3></div>
+            <p class="muted">Exports strip all API keys and OAuth tokens cleanly before download.</p>
+            <div class="voice-btn-row">
+              <button class="btn btn-secondary btn-sm" id="btn-export-json">Export JSON</button>
+              <button class="btn btn-secondary btn-sm" id="btn-export-b64">Copy Base64</button>
+              <select id="import-mode" style="width:120px;">
+                <option value="merge">merge</option>
+                <option value="replace">replace</option>
+              </select>
+            </div>
+            <textarea id="import-payload" rows="2" placeholder="Paste redacted JSON export here to import settings..."></textarea>
+            <div class="voice-btn-row" style="margin-top:8px;margin-bottom:0;">
+              <button class="btn btn-primary btn-sm" id="btn-import-config">Import &amp; Sync</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><h3>Antigravity Safe Restart &amp; Sync</h3><button class="btn btn-primary btn-sm" id="btn-sync-agy-2">Sync Now</button></div>
+            <div class="code-box"><code id="snip-agy-ps1"></code><button class="btn btn-chip" data-copy-target="snip-agy-ps1">Copy</button></div>
+            <p class="muted" style="margin-top:10px;">If the app does not close automatically, run this and press <b>Ctrl+Q</b> when asked:</p>
+            <div class="code-box"><code id="snip-restart-bat"></code><button class="btn btn-chip" data-copy-target="snip-restart-bat">Copy</button></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Cursor / Cline / Continue</h3></div>
+            <ul class="bullet-list">
+              <li><b>Cursor:</b> Override OpenAI Base URL → <code>http://127.0.0.1:8000/v1</code>, add <code>auto</code>, <code>gemini-fast</code>, <code>groq-fast</code>, <code>codex-code</code>.</li>
+              <li><b>Cline:</b> OpenAI Compatible → <code>http://127.0.0.1:8000/v1</code>, API Key from <code>.env</code>, Model <code>auto</code>.</li>
+              <li><b>Continue:</b> Copy <code>adapters/continue/config.yaml</code> (includes <code>codex-fim</code> autocomplete!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <div class="card">
+            <div class="card-header"><h3>Codex CLI</h3><button class="btn btn-chip" data-copy-target="snip-codex">Copy</button></div>
+            <pre class="code-pre" id="snip-codex"></pre>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Claude Code</h3><button class="btn btn-chip" data-copy-target="snip-claude-code">Copy</button></div>
+            <pre class="code-pre" id="snip-claude-code"></pre>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Claude MCP</h3><button class="btn btn-chip" data-copy-target="snip-claude-mcp">Copy</button></div>
+            <pre class="code-pre" id="snip-claude-mcp"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: ABOUT / CREDITS -->
+      <section class="tab-panel" id="tab-about">
+        <div class="card hero-credits">
+          <img src="/favicon.svg" alt="CM AI Agent logo" width="64" height="64" />
+          <span class="edition-badge">Desktop AI Workspace · v4.0.0</span>
+          <h2>CM AI Agent</h2>
+          <p class="signature-line">Built by <strong>CM Studio</strong> · <code>CM-Studio77</code></p>
+          <p class="muted max-w">A polished, privacy-first desktop workspace for multi-provider model routing, detailed context and token insights, voice tools, and local integrations.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>Workspace Features</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Capability</th><th>Separate utilities</th><th>CM AI Agent v4.0.0</th></tr></thead>
+              <tbody>
+                <tr><td>Desktop-first model workspace</td><td>Separate tools</td><td><span class="badge badge-green">Unified workspace</span></td></tr>
+                <tr><td>Model context and output limits</td><td>Scattered metadata</td><td><span class="badge badge-green">Detailed model explorer</span></td></tr>
+                <tr><td>Token usage by model and provider</td><td>Separate reports</td><td><span class="badge badge-green">Live local insights</span></td></tr>
+                <tr><td>Cloud providers and local runtimes</td><td>Manual switching</td><td><span class="badge badge-green">Fallback routing</span></td></tr>
+                <tr><td>Voice, microphone, and speech tools</td><td>Separate utilities</td><td><span class="badge badge-green">Built-in voice studio</span></td></tr>
+                <tr><td>Private local configuration</td><td>Varies by tool</td><td><span class="badge badge-green">Keys stay in local .env</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <span><strong>CM AI Agent</strong> v4.0.0</span>
+        <span>Built by <strong>CM Studio</strong> · <code>CM-Studio77</code></span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

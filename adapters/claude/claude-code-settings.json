@@ -1,0 +1,13 @@
+{
+  "_comment": "Merge this env block into %USERPROFILE%/.claude/settings.json. Replace sk-hub-local-change-me with your local gateway key.",
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8000",
+    "ANTHROPIC_AUTH_TOKEN": "sk-hub-local-change-me",
+    "ANTHROPIC_MODEL": "auto",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-smart",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku",
+    "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
+    "CLAUDE_CODE_AUTO_MODE_SERVER": "0"
+  }
+}

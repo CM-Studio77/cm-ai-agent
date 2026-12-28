@@ -1,0 +1,15 @@
+{
+  "_comment": "In Cursor: Settings -> Models -> Override OpenAI Base URL -> paste Base URL, API Key from .env (GATEWAY_API_KEY), and add custom model names below.",
+  "openaiBaseUrl": "http://127.0.0.1:8000/v1",
+  "apiKeyPlaceholder": "sk-hub-local-change-me",
+  "models": [
+    "auto",
+    "gemini-fast",
+    "gemini-pro",
+    "groq-fast",
+    "claude-smart",
+    "codex-code",
+    "openrouter-free",
+    "ollama-local"
+  ]
+}

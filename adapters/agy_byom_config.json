@@ -1,0 +1,30 @@
+{
+  "appName": "CM AI Agent",
+  "author": "CM Studio · CM-Studio77",
+  "version": "2.0.0",
+  "provider": {
+    "id": "ai-hub",
+    "name": "CM AI Agent",
+    "api": "openai-compatible",
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "auth": "bearer",
+    "apiKeyEnv": "GATEWAY_API_KEY",
+    "apiKeyPlaceholder": "sk-hub-local-change-me"
+  },
+  "models": [
+    { "id": "auto", "alias": "AI Hub Auto (Fallback)", "contextWindow": 128000, "maxTokens": 8192 },
+    { "id": "gemini-fast", "alias": "Gemini 2.5 Flash", "contextWindow": 1000000, "maxTokens": 8192 },
+    { "id": "gemini-pro", "alias": "Gemini 2.5 Pro", "contextWindow": 1000000, "maxTokens": 8192 },
+    { "id": "groq-fast", "alias": "Groq Fast", "contextWindow": 131072, "maxTokens": 8192 },
+    { "id": "cerebras-fast", "alias": "Cerebras Fast", "contextWindow": 128000, "maxTokens": 8192 },
+    { "id": "hf-free", "alias": "Hugging Face Router", "contextWindow": 128000, "maxTokens": 4096 },
+    { "id": "openrouter-free", "alias": "OpenRouter Free", "contextWindow": 128000, "maxTokens": 4096 },
+    { "id": "claude-smart", "alias": "Claude Sonnet", "contextWindow": 200000, "maxTokens": 8192 },
+    { "id": "codex-code", "alias": "Codex Code", "contextWindow": 128000, "maxTokens": 16384 },
+    { "id": "ollama-local", "alias": "Ollama Local (Offline)", "contextWindow": 32768, "maxTokens": 4096 },
+    { "id": "lmstudio-local", "alias": "LM Studio Local (Offline)", "contextWindow": 32768, "maxTokens": 4096 },
+    { "id": "custom-proxy", "alias": "Custom Proxy Endpoint", "contextWindow": 128000, "maxTokens": 8192 }
+  ],
+  "syncCommand": "powershell -ExecutionPolicy Bypass -File \"./adapters/antigravity/setup-byom-studio.ps1\"",
+  "safeRestartCommand": "./restart_antigravity.bat"
+}

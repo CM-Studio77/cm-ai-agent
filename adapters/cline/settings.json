@@ -1,0 +1,19 @@
+{
+  "_comment": "In Cline (VS Code): API Provider -> OpenAI Compatible. Paste Base URL, API Key from .env (GATEWAY_API_KEY), and Model ID.",
+  "apiProvider": "openai",
+  "openAiBaseUrl": "http://127.0.0.1:8000/v1",
+  "openAiApiKey": "sk-hub-local-change-me",
+  "openAiModelId": "auto",
+  "supportsStreaming": true,
+  "supportsTools": true,
+  "availableModels": [
+    "auto",
+    "gemini-fast",
+    "gemini-pro",
+    "groq-fast",
+    "claude-smart",
+    "codex-code",
+    "openrouter-free",
+    "ollama-local"
+  ]
+}

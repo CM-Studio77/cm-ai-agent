@@ -1,0 +1,69 @@
+{
+  "name": "cm-ai-agent",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "author": "CM Studio <190244177+CM-Studio77@users.noreply.github.com>",
+  "description": "CM AI Agent by CM Studio — a desktop-first local AI workspace with multi-provider routing, token and context insights, and voice tools.",
+  "engines": { "node": ">=20.0.0" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "desktop": "electron .",
+    "desktop:dir": "electron-builder --dir",
+    "desktop:build": "electron-builder --win nsis",
+    "mcp": "node adapters/claude/mcp-server.mjs",
+    "test-gateway": "node scripts/check-gateway.mjs",
+    "health": "node -e \"fetch('http://127.0.0.1:' + (process.env.GATEWAY_PORT || 8000) + '/health').then(r=>r.text()).then(console.log)\"",
+    "usage": "node -e \"fetch('http://127.0.0.1:' + (process.env.GATEWAY_PORT || 8000) + '/usage').then(r=>r.text()).then(console.log)\""
+  },
+  "overrides": {
+    "tar": "^8.2.3",
+    "minimatch": "^11.0.28",
+    "semver": "^7.8.6"
+  },
+  "build": {
+    "appId": "com.cmstudio.cmaiagent",
+    "productName": "CM AI Agent",
+    "directories": { "output": "release" },
+    "asar": true,
+    "asarUnpack": [
+      "src/**/*",
+      "config/**/*",
+      "public/**/*",
+      "adapters/**/*",
+      "scripts/**/*",
+      "assets/**/*",
+      ".env.example",
+      "restart_antigravity.bat"
+    ],
+    "files": [
+      "desktop/**/*",
+      "assets/**/*",
+      "src/**/*",
+      "config/**/*",
+      "public/**/*",
+      "adapters/**/*",
+      "scripts/**/*",
+      ".env.example",
+      "restart_antigravity.bat",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/app.ico",
+      "target": ["nsis"],
+      "artifactName": "CM-AI-Agent-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CM AI Agent"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.1"
+  }
+}

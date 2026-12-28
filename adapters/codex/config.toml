@@ -1,0 +1,20 @@
+# Drop-in Codex CLI configuration (~/.codex/config.toml)
+# Set Windows/shell env var AI_HUB_API_KEY to match GATEWAY_API_KEY in .env.
+# Never hardcode your real API key in config.toml.
+
+model = "codex-code"
+model_provider = "cm_ai_agent"
+
+[model_providers.cm_ai_agent]
+name = "CM AI Agent"
+base_url = "http://127.0.0.1:8000/v1"
+wire_api = "responses"
+env_key = "AI_HUB_API_KEY"
+requires_openai_auth = false
+
+# Notes:
+# - Streaming & tool calls work over /v1/responses (translated cleanly by the hub).
+# - For FIM / autocomplete requests, call POST http://127.0.0.1:8000/v1/completions
+#   with model "codex-fim" plus "prompt" and "suffix".
+# - Change `model` to "auto", "gemini-fast", "groq-fast", "claude-smart",
+#   "codex-code", "openrouter-free", or "ollama-local".

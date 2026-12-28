@@ -1,0 +1,46 @@
+{
+  "appName": "CM AI Agent",
+  "author": "CM Studio · CM-Studio77",
+  "version": "2.0.0",
+  "baseUrl": "http://127.0.0.1:8000/v1",
+  "anthropicBaseUrl": "http://127.0.0.1:8000",
+  "audioSttEndpoint": "http://127.0.0.1:8000/v1/audio/transcriptions",
+  "audioTtsEndpoint": "http://127.0.0.1:8000/v1/audio/speech",
+  "apiKeyPlaceholder": "sk-hub-local-change-me",
+  "codex": {
+    "model": "codex-code",
+    "provider": "custom_ai_hub",
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "wireApi": "responses",
+    "envKey": "AI_HUB_API_KEY",
+    "fimEndpoint": "http://127.0.0.1:8000/v1/completions",
+    "fimModel": "codex-fim",
+    "configFile": "adapters/codex/config.toml"
+  },
+  "cursor": {
+    "openaiBaseUrl": "http://127.0.0.1:8000/v1",
+    "defaultModel": "auto",
+    "configFile": "adapters/cursor/settings.json"
+  },
+  "cline": {
+    "apiProvider": "openai",
+    "openAiBaseUrl": "http://127.0.0.1:8000/v1",
+    "openAiModelId": "auto",
+    "configFile": "adapters/cline/settings.json"
+  },
+  "continue": {
+    "apiBase": "http://127.0.0.1:8000/v1",
+    "chatModel": "auto",
+    "autocompleteModel": "codex-fim",
+    "configFile": "adapters/continue/config.yaml"
+  },
+  "claudeCode": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8000",
+    "ANTHROPIC_MODEL": "auto",
+    "configFile": "adapters/claude/claude-code-settings.json"
+  },
+  "claudeMcp": {
+    "configFile": "adapters/claude/claude-desktop-mcp.json",
+    "serverScript": "adapters/claude/mcp-server.mjs"
+  }
+}

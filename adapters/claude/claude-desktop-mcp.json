@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "universal-ai-hub": {
+      "command": "node",
+      "args": [
+        "<CM_AI_AGENT_PROJECT_PATH>/adapters/claude/mcp-server.mjs"
+      ],
+      "env": {
+        "GATEWAY_URL": "http://127.0.0.1:8000"
+      }
+    }
+  }
+}
